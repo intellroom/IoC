@@ -4,10 +4,13 @@
 ================================================================================
 Fecha del hallazgo : 2026-11-02 (rastreo de Hunt.io 09:37 segun la captura; post del investigador 15:14 UTC)
 Origen             : post publico del investigador @Yusufcancakiir, entregado por el analista de Intellroom
-Contrastado por    : Intellroom, 2026-11-03 14:04 a 14:13 UTC, SOLO el post, sus cuatro imagenes y fuentes pasivas
+Contrastado por    : Intellroom, 2026-11-03 14:04 a 14:13 UTC (el post, sus cuatro imagenes y fuentes pasivas) y
+                     14:38 UTC (captura propia de la raiz HTTP de la IP, puerto 80, con VPN con salida en EE.UU.)
+Version            : v2 (2026-11-03): suma el panel "c3z1r // VANITY" del puerto 80
 TLP:CLEAR
 Confianza          : lo que afirma el investigador = MEDIA ; la IP y los puertos = MEDIA (su captura de Hunt.io) ;
                      el hash de Full.exe = MEDIA (lo publica el investigador; sin muestra publica encontrada) ;
+                     el panel del puerto 80 = ALTA (captura propia) ; su uso contra victimas = NO DEMOSTRADO ;
                      infeccion de alguien = NO DEMOSTRADA (el propio investigador lo dice) ; C2 final = DESCONOCIDO
 
 
@@ -37,8 +40,11 @@ Segun el investigador:
 El investigador aclara que es analisis estatico: NO confirmo explotacion, infeccion ni el destino final del C2, y que
 NO esta establecida participacion del proyecto legitimo BlockRazor, cuya marca se usa como senuelo.
 
-Intellroom NO contacto el servidor ni descargo archivo alguno. Leyo el post y sus cuatro imagenes y consulto la IP
-de forma pasiva.
+v2 (2026-11-03): el analista de Intellroom abrio la raiz HTTP de la IP (puerto 80) a las 14:38 UTC, con una VPN con
+salida en EE.UU., y encontro un panel web "c3z1r // VANITY · MULTICHAIN ADDRESS GRINDER · LIVE": un generador de
+direcciones de billetera (EVM y base58) que busca claves cuya direccion copie el inicio y el final de una direccion
+real. Es la herramienta del envenenamiento de direcciones (address poisoning). Lo que se dice del kit sale del post y
+sus imagenes: Intellroom no tiene muestras.
 
 
 --------------------------------------------------------------------------------
@@ -48,6 +54,11 @@ Es un cargador con senuelo cripto: un "kit de benchmark" que se ve util para qui
 proteccion MEV, y que al abrirse ejecuta en segundo plano. El valor defensivo esta en dos lados: la IP y el hash
 (bloqueo rapido, perecederos) y los rastros en el equipo (tarea xJR, jpbE.exe, C:\ProgramData\RQOE\, la clave
 HKCU\Software\BlockRazor\Bench), que sirven aunque cambie la infraestructura.
+
+El panel del puerto 80 suma una segunda herramienta en la misma IP, tambien contra usuarios de cripto. Con una
+direccion parecida, el operador manda a la victima una transferencia de monto cero o minimo para que quede en su
+historial; si la victima copia de ahi la direccion en un pago siguiente, los fondos van al operador. Que el mismo
+servidor tenga el cargador y el generador sugiere que el objetivo es el robo de cripto (inferencia de Intellroom).
 
 Relevancia para Chile: el post NO menciona Chile, LATAM ni bancos. El perfil de victima es inferido (usuarios y
 desarrolladores del ecosistema cripto). No hay victimas chilenas conocidas.
@@ -63,7 +74,10 @@ LINEA DE TIEMPO (horas UTC salvo que se diga)
 2026-11-02 15:14  El investigador publica el post (32 me gusta, 7 reposts y 1652 reproducciones al 2026-11-03 14:10).
 2026-11-03 14:04  Intellroom lee el post (API publica de fxtwitter), baja sus cuatro imagenes y consulta la IP de forma
                   pasiva. 14:10 captura del post en un navegador sin sesion.
-Nota: no se sabe desde cuando estuvo expuesto ni si sigue arriba (no se contacto).
+2026-11-03 14:38  Captura propia del panel "c3z1r // VANITY" en http://45.148.10.183/ (puerto 80), con VPN con salida
+                  en EE.UU. (11:38 en Chile). El panel esta en reposo: IDLE, 0 claves, sin coincidencias.
+Nota: no se sabe desde cuando estuvo expuesto el directorio ni si sigue arriba (Intellroom solo capturo la raiz del
+puerto 80).
 
 
 --------------------------------------------------------------------------------
@@ -88,12 +102,19 @@ Imagen 4 (analisis de exploit-launch.pdf): ejecutable embebido BlockRazor-Benchm
   a652733cf07adf53518f55dbcbb2ce91d3f1f15ce0118cde4fb8793468ea4f2f, igual al de Full.exe ("IDENTICAL: True");
   OpenAction /JavaScript; accion de pagina /Launch con /F 'BlockRazor-Benchmark-Setup.exe'.
 
+Captura propia (08_, 2026-11-03 14:38 UTC, puerto 80): navegador con "Not secure" y la IP sola en la barra (HTTP).
+  Panel "c3z1r // VANITY", subtitulo "MULTICHAIN ADDRESS GRINDER · LIVE", estado IDLE. TARGET: ADDRESS ("0x... or
+  base58"), CHAIN "EVM (0x)", MODE "exact p+s", PREFIX 3, SUFFIX 3, WANT 1, THREADS 48, AGENTS 1, TIMEOUT S 600, botones
+  LAUNCH y ABORT. LIVE: KEYS, RATE /S, ELAPSED, BEST, ETA y MATCHES en 0, "awaiting launch...". MATCHES: "none yet".
+  Lectura: genera direcciones que copian 3 caracteres al inicio y 3 al final de una direccion objetivo, con el trabajo
+  repartido entre hilos y agentes ("exact p+s" = prefijo y sufijo exactos; INFERIDO de la interfaz).
+
 Intellroom, pasivo (2026-11-03):
 - 45.148.10.183: red 45.148.10.0/24 "DMZHOST" de TECHOFF SRV LIMITED (AS48090), registrada en RIPE con pais AD;
   geolocalizada en Amsterdam (NL) por ipinfo y por Hunt.io. Sin PTR.
 - Shodan InternetDB: puertos 22, 80, 443, 1080 y 8443; nginx 1.18.0 y OpenSSH 8.9p1 sobre Ubuntu; etiquetas
   "eol-product" y "scanner"; nombre deluxstay.top. NO ve 7788 ni 9092 (InternetDB es una foto que se refresca cada
-  cierto tiempo; no contradice el hallazgo, tampoco lo corrobora).
+  cierto tiempo; no contradice el hallazgo, tampoco lo corrobora). El 80 si aparece, y ahi esta el panel.
 - urlscan: 0 resultados para la IP, el dominio, los dos hashes y el nombre BlockRazor-Benchmark-Setup.exe.
 - MalwareBazaar: la API exige clave y no se pudo consultar el hash.
 - AS48090 tiene historial de abuso en agregadores de reputacion (escaneo, ataques web); son fuentes comunitarias,
@@ -105,6 +126,7 @@ INDICADORES
 --------------------------------------------------------------------------------
 [BLOQUEAR + REVISAR el 2026-12-03]
   45[.]148[.]10[.]183         Directorio abierto en :7788 y descargas en :9092 segun el investigador. VPS reasignable.
+  hxxp://45[.]148[.]10[.]183/       Panel "c3z1r // VANITY" (puerto 80), captura propia del 2026-11-03.
   hxxp://45[.]148[.]10[.]183:7788/
   hxxp://45[.]148[.]10[.]183:9092/
 
@@ -133,6 +155,9 @@ LO QUE NO ES UN IOC (no crear reglas sobre esto)
 - Nombres genericos (README.txt, payload.bin, OneDriveSync.exe): OneDriveSync.exe imita un nombre legitimo.
 - Las cifras del post (22 artefactos, siete paginas): contexto.
 - El nombre de una familia o de un actor: el investigador no da ninguno; no inventarlo.
+- "c3z1r": rotulo del panel y posible alias; sin verificar (una busqueda web no lo encontro). No es firma.
+- Generar direcciones vanity es legitimo en si mismo (hay herramientas publicas); lo que pesa aca es el modo de
+  prefijo y sufijo exactos contra una direccion objetivo, en el mismo servidor que el cargador.
 
 
 --------------------------------------------------------------------------------
@@ -143,6 +168,8 @@ EVALUACION DE LA FUENTE (Admiralty)
   publicas encontradas).
 - La IP, los puertos y el hash de Full.exe: C3 (solo aparecen en el post y sus imagenes; la IP existe y su
   proveedor coincide con la captura, pero InternetDB no ve los puertos 7788 ni 9092).
+- Panel del puerto 80: A1, observacion directa de Intellroom (captura del 2026-11-03 14:38 UTC). Su uso para
+  envenenar direcciones es lectura de Intellroom a partir de la interfaz: B2.
 - Relacion de deluxstay.top con el caso: D4 (solo el nombre que Shodan asocia a la IP).
 - Infeccion de victimas y C2 final: sin evidencia; el propio investigador lo dice.
 
@@ -167,6 +194,7 @@ Evasion             T1564.003  Hide Artifacts: Hidden Window (-w hidden, CreateN
                     T1055      Process Injection (VirtualAllocEx, WriteProcessMemory, CreateRemoteThread)
 Persistencia        T1053.005  Scheduled Task/Job: Scheduled Task (tarea xJR al iniciar sesion)
 Comando y control   T1105      Ingress Tool Transfer (descargas desde :9092)
+Impacto (objetivo)  T1657      Financial Theft (panel para envenenar direcciones; objetivo inferido)
 (Validar con telemetria antes de convertir en regla.)
 
 
@@ -181,13 +209,16 @@ ACCIONES RECOMENDADAS
    carpeta de descargas o temporal.
 6. Equipos que operan bots, RPC o servicios cripto: no correr "kits de benchmark" de fuentes no oficiales.
 7. Volver a mirar la IP de forma pasiva el 2026-12-03 y pedir al investigador los demas hashes del kit.
+8. Billeteras y tesorerias cripto: verificar la direccion completa antes de pagar y no copiarla del historial de
+   transacciones (defensa contra el envenenamiento de direcciones).
 
 
 --------------------------------------------------------------------------------
 LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
 --------------------------------------------------------------------------------
-- Cualquier afirmacion del investigador sobre el contenido de los archivos: no se descargo nada.
-- Si el directorio sigue expuesto y si 9092 responde: no se contacto la IP.
+- Cualquier afirmacion del investigador sobre el contenido de los archivos: Intellroom no tiene muestras.
+- Si el directorio (7788) sigue expuesto y si 9092 responde: Intellroom solo capturo la raiz del puerto 80.
+- Si el panel se usa contra victimas reales y quien es c3z1r: la captura lo muestra en reposo.
 - Los hashes de los otros 21 artefactos: el post no los publica.
 - El hash 6dd2ab86... se leyo de una imagen (verificado con ampliacion); no hay muestra que lo confirme.
 - El C2 final y la familia del shellcode: el investigador no los identifica.
@@ -212,6 +243,7 @@ EVIDENCIA
 - 01_flujo_ataque.png / 02_modelo_diamante.png: diagramas branded (todo "segun el investigador").
 - 03_fuente_post_x_02112026.png: captura del post con banner de procedencia (URL, hora, SHA-256 del original).
 - 04_ a 07_: las cuatro imagenes del post (listado de Hunt.io, cover.ps1, Setup.ps1 y analisis del PDF), con banner.
+- 08_captura_panel_vanity_c3z1r_03112026.png: captura propia del panel del puerto 80, con banner (hora, VPN, SHA-256).
 - evidencia_recon_02112026.txt: lectura del post, imagenes, consultas pasivas y verificacion de MITRE, con hora UTC.
 - internetdb_*, rdap_ripe_*, ipinfo_*, ptr_*, urlscan_*, dominio_deluxstay-top.txt: salidas crudas (el RDAP va
   recortado, sin contactos individuales).
@@ -220,5 +252,5 @@ EVIDENCIA
 
 --------------------------------------------------------------------------------
 Intellroom Threat Intelligence. Analisis pasivo (post e imagenes del investigador, Shodan InternetDB, RDAP de
-RIPE, ipinfo, DNS, WHOIS, crt.sh, urlscan, matriz MITRE ATT&CK). Sin contactar la IP ni descargar nada del
-atacante. Las ideas de deteccion son hipotesis: validar antes de desplegar. Redactado con apoyo de IA.
+RIPE, ipinfo, DNS, WHOIS, crt.sh, urlscan, matriz MITRE ATT&CK) y una captura propia de la raiz HTTP de la IP
+(2026-11-03 14:38 UTC, VPN con salida en EE.UU.). Sin muestras del kit. Las ideas de deteccion son hipotesis: validar antes de desplegar. Redactado con apoyo de IA.

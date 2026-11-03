@@ -8,7 +8,7 @@ Analista   : Intellroom CTI
 Metodo     : lectura del post (API publica de fxtwitter y navegador sin sesion), descarga de las cuatro imagenes
              del post desde pbs.twimg.com y consultas pasivas (Shodan InternetDB, RDAP de RIPE, ipinfo, DNS, WHOIS,
              crt.sh, urlscan) y verificacion de IDs en attack.mitre.org.
-             NO se contacto 45.148.10.183 ni se descargo nada del servidor.
+             v2: una captura propia de la raiz HTTP de 45.148.10.183 (puerto 80), ver [6]. Sin muestras del kit.
 
 == [1] El post ==
 UTC 2026-11-03T14:04:26Z   GET https://api.fxtwitter.com/Yusufcancakiir/status/2117274184254357656  -> HTTP 200
@@ -78,3 +78,15 @@ UTC 2026-11-03T14:10:30Z   Captura del post con Chrome sin cabeza, sin iniciar s
   T1583.003 ; T1608.001 ; T1204.002 ; T1203 ; T1059.001 ; T1059.003 ; T1059.005 ; T1059.007 ; T1218.005 ;
   T1564.003 ; T1027 ; T1140 ; T1053.005 ; T1036.003 (Rename Legitimate Utilities) ; T1055 ; T1105 ; T1112
   (titulo de cada pagina leido con curl; los nombres coinciden con los de la ficha)
+  v2: T1657 Financial Theft, verificado el 2026-11-03T14:4xZ.
+
+== [6] Captura propia del panel del puerto 80 (v2) ==
+UTC 2026-11-03T14:38Z (11:38 en Chile)   El analista de Intellroom abre http://45.148.10.183/ con una VPN con salida en
+  EE.UU. (navegador Brave; la barra muestra "Not secure" y la IP sin puerto, o sea HTTP en el 80).
+  Original: captura de pantalla WebP de 2000x1083, 43.330 bytes, SHA-256
+  1c0c68abeebb1b8acb46e6b0507d5c762cd00a35d35e1f7bedf226ff6f3f1cee (se guarda solo en local)
+                                                                -> 08_captura_panel_vanity_c3z1r_03112026.png
+  Contenido: "c3z1r // VANITY" ; "MULTICHAIN ADDRESS GRINDER · LIVE" ; estado IDLE ; TARGET con ADDRESS ("0x... or
+  base58"), CHAIN "EVM (0x)", MODE "exact p+s", PREFIX 3, SUFFIX 3, WANT 1, THREADS 48, AGENTS 1, TIMEOUT S 600 ;
+  LIVE con KEYS, RATE /S, ELAPSED, BEST, ETA y MATCHES en 0 y "awaiting launch..." ; MATCHES "none yet".
+  Busqueda web de "c3z1r" con "vanity" (2026-11-03T14:4xZ): sin resultados que lo mencionen.

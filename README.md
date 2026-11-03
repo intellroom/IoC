@@ -20,7 +20,7 @@ Ordenadas de la más reciente a la más antigua.
 
 ### OpenDir_BlockRazor_Loader
 
-**2026-11-02** · Directorio abierto (`45[.]148[.]10[.]183:7788`, TECHOFF SRV LIMITED, AS48090, Ámsterdam) que un investigador (@Yusufcancakiir) halló con Hunt.io: 22 artefactos que se presentan como un kit de benchmark de latencia de transacciones con la marca **BlockRazor** y que, según su análisis estático, son un cargador multietapa (PDF con JavaScript y `/Launch`, PowerShell oculto con carga AES-CBC, tarea programada `xJR`, PowerShell copiado como `jpbE.exe`, shellcode inyectado y descargas en el puerto 9092). Indicadores: la IP y el SHA-256 de `Full.exe`; el investigador no confirma infección ni C2 final. El post no menciona Chile
+**2026-11-02** · Directorio abierto (`45[.]148[.]10[.]183:7788`, TECHOFF SRV LIMITED, AS48090, Ámsterdam) que un investigador (@Yusufcancakiir) halló con Hunt.io: 22 artefactos que se presentan como un kit de benchmark de latencia de transacciones con la marca **BlockRazor** y que, según su análisis estático, son un cargador multietapa (PDF con JavaScript y `/Launch`, PowerShell oculto con carga AES-CBC, tarea programada `xJR`, PowerShell copiado como `jpbE.exe`, shellcode inyectado y descargas en el puerto 9092). Indicadores: la IP y el SHA-256 de `Full.exe`; el investigador no confirma infección ni C2 final. **v2, hallazgo propio:** el puerto 80 de la misma IP sirve un panel «c3z1r // VANITY» para generar direcciones de billetera parecidas (envenenamiento de direcciones). El post no menciona Chile
 
 [Carpeta](Campaign/OpenDir_BlockRazor_Loader) · [iocs.txt](Campaign/OpenDir_BlockRazor_Loader/iocs.txt)
 

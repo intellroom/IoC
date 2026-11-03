@@ -10,6 +10,8 @@ INDICADORES PARA BLOQUEO RAPIDO
                               # descarga de ejecutables en :9092, segun el investigador. AS48090 TECHOFF SRV LIMITED (DMZHOST),
                               # geolocalizada en Amsterdam (NL). Shodan InternetDB la etiqueta "scanner" y ve 22, 80, 443, 1080 y 8443
                               # (no ve 7788 ni 9092). Direccion de VPS: PUEDE REASIGNARSE, por eso el bloqueo lleva fecha de revision.
+hxxp://45[.]148[.]10[.]183/        # panel "c3z1r // VANITY" en el puerto 80: generador de direcciones de billetera que copian
+                                   # el inicio y el final de una direccion real (envenenamiento de direcciones). Captura propia 2026-11-03
 hxxp://45[.]148[.]10[.]183:7788/   # directorio abierto (Full.exe, Setup.ps1, PDFs, lanzadores VBS/HTA/CMD)
 hxxp://45[.]148[.]10[.]183:9092/   # endpoints de descarga de ejecutables referidos por los lanzadores (rutas exactas no publicadas)
 
@@ -47,6 +49,7 @@ BlockRazor (blockrazor[.]io)  # proyecto legitimo de RPC y proteccion MEV usado 
                               # hay participacion del proyecto. No bloquear sus dominios.
 VirtualAllocEx, WriteProcessMemory, CreateRemoteThread por si solas   # API comunes; solo cuentan en secuencia
 OneDriveSync.exe, README.txt, payload.bin   # nombres genericos: OneDriveSync.exe imita un nombre legitimo
+c3z1r                         # rotulo del panel y posible alias, sin verificar
 
-Las ideas de deteccion son hipotesis: validar antes de desplegar. Todo lo que dice el kit sale del post y de las
-cuatro imagenes del investigador: Intellroom NO contacto el servidor ni descargo ningun archivo. Redactado con apoyo de IA.
+Las ideas de deteccion son hipotesis: validar antes de desplegar. Lo que se dice del kit sale del post y de las cuatro
+imagenes del investigador; el panel del puerto 80 lo capturo Intellroom el 2026-11-03. Sin muestras del kit. Redactado con apoyo de IA.
