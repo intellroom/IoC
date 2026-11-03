@@ -1,0 +1,26 @@
+# RDAP de RIPE, RECORTADO por Intellroom: sin contactos individuales, correos, telefonos ni direcciones
+# GET https://rdap.db.ripe.net/ip/45.148.10.183 y /autnum/48090 · 2026-11-03T14:05:01Z
+
+handle: 45.148.10.0 - 45.148.10.255
+name: DMZHOST
+type: ASSIGNED PA
+country: AD
+startAddress: 45.148.10.0
+endAddress: 45.148.10.255
+parentHandle: 45.148.8.0 - 45.148.11.255
+entidad: AD18161-RIPE roles=administrative,technical nombre=ABUSE DEP
+entidad: ORG-TSL73-RIPE roles=registrant nombre=TECHOFF SRV LIMITED
+entidad: TECHOFF-MNT roles=registrant nombre=TECHOFF-MNT
+entidad: AD18161-RIPE roles=abuse nombre=ABUSE DEP
+evento: registration 2019-09-02T15:08:45Z
+evento: last changed 2024-11-21T09:43:56Z
+
+handle: AS48090
+name: DMZHOST
+entidad: AA44168-RIPE roles=administrative,technical nombre=AD-Tech
+entidad: ORG-TSL73-RIPE roles=registrant nombre=TECHOFF SRV LIMITED
+entidad: RIPE-NCC-END-MNT roles=registrant nombre=RIPE-NCC-END-MNT
+entidad: TECHOFF-MNT roles=registrant nombre=TECHOFF-MNT
+entidad: AD18161-RIPE roles=abuse nombre=ABUSE DEP
+evento: registration 2019-09-05T08:30:56Z
+evento: last changed 2024-11-26T15:22:33Z

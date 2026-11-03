@@ -18,6 +18,12 @@ https://github.com/intellroom/IoC#macfinger_clickfix_macos
 
 Ordenadas de la más reciente a la más antigua.
 
+### OpenDir_BlockRazor_Loader
+
+**2026-11-02** · Directorio abierto (`45[.]148[.]10[.]183:7788`, TECHOFF SRV LIMITED, AS48090, Ámsterdam) que un investigador (@Yusufcancakiir) halló con Hunt.io: 22 artefactos que se presentan como un kit de benchmark de latencia de transacciones con la marca **BlockRazor** y que, según su análisis estático, son un cargador multietapa (PDF con JavaScript y `/Launch`, PowerShell oculto con carga AES-CBC, tarea programada `xJR`, PowerShell copiado como `jpbE.exe`, shellcode inyectado y descargas en el puerto 9092). Indicadores: la IP y el SHA-256 de `Full.exe`; el investigador no confirma infección ni C2 final. El post no menciona Chile
+
+[Carpeta](Campaign/OpenDir_BlockRazor_Loader) · [iocs.txt](Campaign/OpenDir_BlockRazor_Loader/iocs.txt)
+
 ### MopsStealer_C2_Podaon
 
 **2026-10-27** · C2 activos de **MopsStealer**, infostealer nuevo para Windows (MalwareBazaar desde el 26-09-2026, ThreatFox desde el 18-10-2026, Malpedia sin descripción): el dominio `mops[.]to` y `45[.]91[.]202[.]47` y `45[.]91[.]202[.]146` en los puertos 408 y 1488, en Podaon SIA (empresa de Letonia, AS211381; IP en Países Bajos), más cinco SHA-256. Hallazgo propio: `mops[.]to` ya apunta a `89[.]105[.]213[.]118`, en el mismo sistema autónomo. Entrega por repositorios falsos según las etiquetas de abuse.ch. Sin víctimas chilenas conocidas

@@ -1,0 +1,2 @@
+# Shodan InternetDB · GET https://internetdb.shodan.io/45.148.10.183 · 2026-11-03T14:05:01Z
+{"cpes":["cpe:/a:f5:nginx:1.18.0","cpe:/o:canonical:ubuntu_linux","cpe:/a:openbsd:openssh:8.9p1","cpe:/o:linux:linux_kernel","cpe:/a:cloudflare:cloudflare"],"hostnames":["deluxstay.top"],"ip":"45.148.10.183","ports":[22,80,443,1080,8443],"tags":["eol-product","scanner"],"vulns":["CVE-2021-3618","CVE-2025-23419","CVE-2021-23017","CVE-2023-44487"]}

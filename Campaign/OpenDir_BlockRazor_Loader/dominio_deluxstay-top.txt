@@ -1,0 +1,9 @@
+# Dominio deluxstay.top (Shodan InternetDB lo lista como hostname de 45.148.10.183)
+# dig A / NS · 2026-11-03T14:05:25Z
+A: (sin respuesta)
+NS: 1-you.njalla.no, 2-can.njalla.in, 3-get.njalla.fo
+# whois (registro .top y Tucows) · 2026-11-03T14:08:41Z, recortado
+Creation Date: 2026-07-18T21:49:34Z ; Registry Expiry Date: 2027-07-18T21:49:34Z ; Registrar: Tucows.com Co
+Registrant Organization: REDACTED FOR PRIVACY ; Registrant Country: KN (privacidad del registrador)
+# crt.sh ?q=%.deluxstay.top · 2026-11-03T14:08:4xZ
+certificado: deluxstay.top | emisor YE2 | desde 2026-07-19T11:09:51 hasta 2026-10-17T11:09:50 | serie 05d6dee7de1a664afe09d68fccf9c462b951

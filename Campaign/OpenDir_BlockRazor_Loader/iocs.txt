@@ -1,0 +1,52 @@
+================================================================================
+  IOCs / ACCIONES -- Directorio abierto con cargador multietapa y senuelo BlockRazor
+================================================================================
+Defanged: 45[.]148[.]10[.]183 = 45.148.10.183 ; deluxstay[.]top = deluxstay.top ; hxxp = http
+
+INDICADORES PARA BLOQUEO RAPIDO
+
+[BLOQUEAR -- REVISAR el 2026-12-03]  confianza MEDIA: la IP y los puertos salen del post y de la captura de Hunt.io del investigador
+45[.]148[.]10[.]183           # directorio HTTP expuesto en :7788 con 22 artefactos de un cargador multietapa y endpoints de
+                              # descarga de ejecutables en :9092, segun el investigador. AS48090 TECHOFF SRV LIMITED (DMZHOST),
+                              # geolocalizada en Amsterdam (NL). Shodan InternetDB la etiqueta "scanner" y ve 22, 80, 443, 1080 y 8443
+                              # (no ve 7788 ni 9092). Direccion de VPS: PUEDE REASIGNARSE, por eso el bloqueo lleva fecha de revision.
+hxxp://45[.]148[.]10[.]183:7788/   # directorio abierto (Full.exe, Setup.ps1, PDFs, lanzadores VBS/HTA/CMD)
+hxxp://45[.]148[.]10[.]183:9092/   # endpoints de descarga de ejecutables referidos por los lanzadores (rutas exactas no publicadas)
+
+[BLOQUEAR -- hash]
+a652733cf07adf53518f55dbcbb2ce91d3f1f15ce0118cde4fb8793468ea4f2f   # SHA-256 de Full.exe = BlockRazor-Benchmark-Setup.exe
+                                                                   # embebido en exploit-launch.pdf (identicos segun el investigador)
+
+[DETECTAR -- hash del componente descifrado]
+6dd2ab867c517852afc1d33d5da9f95e540a98ea3b2a9a0987a044434bf88bb0   # SHA-256 que Setup.ps1 exige al lote que descifra en
+                                                                   # %TEMP%\BlockRazor-Benchmark-Setup.bat (leido en la imagen 3 del post)
+
+[DETECTAR -- en endpoints Windows]
+Tarea programada "xJR" oculta, con disparador al iniciar sesion
+jpbE.exe                                   # copia de powershell.exe con otro nombre
+C:\ProgramData\RQOE\                       # componente de lote persistente
+HKCU\Software\BlockRazor\Bench, valor "ran"   # marca de "ya se ejecuto" que deja cover.ps1
+%TEMP%\BlockRazor-Benchmark-Setup.bat
+powershell.exe -w hidden -nop -ep bypass -f ...\Setup.ps1   # arranque oculto lanzado desde cover.ps1
+VirtualAllocEx + WriteProcessMemory + CreateRemoteThread desde un PowerShell o un binario renombrado
+Lector de PDF que lanza un .exe (accion /Launch) o abre una URL de descarga de Setup.exe
+
+[DETECTAR -- nombres de archivo del kit (pista de caza, no firma aislada)]
+exploit-launch.pdf, BlockRazor-Latency-Methodology-v0.3.pdf, BlockRazor-Latency-Methodology-v0.3-web.pdf
+BlockRazor-Benchmark-Setup.exe, BlockRazor-Benchmark-Setup.cmd, blockrazor-kit.zip
+cover.ps1, Setup.ps1, diagnose.ps1, launch.vbs, run_Full.cmd, run_Full.hta, run_Full.vbs
+run_ShellTest.cmd, run_ShellTest.hta, run_ShellTest.vbs, Full.exe, CrypUnc.exe, OneDriveSync.exe, payload.bin
+
+[VIGILAR -- NO bloquear ciegamente]
+deluxstay[.]top               # Shodan lo lista como nombre de la IP; creado el 2026-07-18 (Tucows, DNS de Njalla), un solo
+                              # certificado (19-jul a 17-oct-2026) y SIN registro A el 2026-11-03. Puede ser un cliente anterior de la IP.
+AS48090 / 45[.]148[.]10[.]0/24 (TECHOFF SRV LIMITED, DMZHOST)   # hosting con otros clientes: no bloquear el ASN ni el bloque
+
+[NO ES UN IOC -- no crear reglas sobre esto]
+BlockRazor (blockrazor[.]io)  # proyecto legitimo de RPC y proteccion MEV usado como senuelo; el investigador dice que no
+                              # hay participacion del proyecto. No bloquear sus dominios.
+VirtualAllocEx, WriteProcessMemory, CreateRemoteThread por si solas   # API comunes; solo cuentan en secuencia
+OneDriveSync.exe, README.txt, payload.bin   # nombres genericos: OneDriveSync.exe imita un nombre legitimo
+
+Las ideas de deteccion son hipotesis: validar antes de desplegar. Todo lo que dice el kit sale del post y de las
+cuatro imagenes del investigador: Intellroom NO contacto el servidor ni descargo ningun archivo. Redactado con apoyo de IA.

@@ -1,0 +1,80 @@
+================================================================================
+ EVIDENCIA CRUDA -- Directorio abierto con cargador multietapa y senuelo BlockRazor (post del 2026-11-02)
+ Intellroom Threat Intelligence -- TLP:CLEAR
+================================================================================
+Fuente     : https://x.com/Yusufcancakiir/status/2117274184254357656
+Origen     : post publico entregado a Intellroom para analisis (2026-11-03)
+Analista   : Intellroom CTI
+Metodo     : lectura del post (API publica de fxtwitter y navegador sin sesion), descarga de las cuatro imagenes
+             del post desde pbs.twimg.com y consultas pasivas (Shodan InternetDB, RDAP de RIPE, ipinfo, DNS, WHOIS,
+             crt.sh, urlscan) y verificacion de IDs en attack.mitre.org.
+             NO se contacto 45.148.10.183 ni se descargo nada del servidor.
+
+== [1] El post ==
+UTC 2026-11-03T14:04:26Z   GET https://api.fxtwitter.com/Yusufcancakiir/status/2117274184254357656  -> HTTP 200
+  Autor    : @Yusufcancakiir, cuenta verificada
+  Publicado: Mon Nov 02 15:14:37 +0000 2026 ; 32 me gusta, 7 reposts, 1 respuesta (a las 2026-11-03T14:04Z)
+  Texto    : se resume en la ficha (no se copia completo: es contenido del autor). 4 imagenes adjuntas.
+  Indicadores que publica el autor, tal cual (ya defanged por el):
+     45[.]148[.]10[.]183:7788 - exposed HTTP directory
+     45[.]148[.]10[.]183:9092 - referenced payload download endpoints
+     Full.exe / embedded executable SHA-256: a652733cf07adf53518f55dbcbb2ce91d3f1f15ce0118cde4fb8793468ea4f2f
+  JSON crudo del post: SOLO local (_solo_local), SHA-256 5f43181876e708a56b99af7dd1d544c25ea42ce040c73cd6b26e3a5a234aefa0
+UTC 2026-11-03T14:10:30Z   Captura del post con Chrome sin cabeza, sin iniciar sesion
+  03_fuente_post_x_02112026.png ; SHA-256 del original 838386b2edfcd634fbeb408274bb2ad67decb1607286e83c877b5a2517e0a54e
+  El recuadro termina en la fila de interacciones: las respuestas de terceros no se incluyen.
+
+== [2] Imagenes del post (descargadas 2026-11-03T14:04Z) ==
+  Imagen 1: https://pbs.twimg.com/media/HWIRlWXWsAAsPYW.jpg?name=orig  (125.964 bytes, 1977x1096)
+     SHA-256 f36579cb444149aa1df07030be1bb2ad4b15cebc27a9e9033c4072bbc3a09ef0   -> 04_fuente_listado_huntio_imagen1.png
+     Hunt.io: "Total files 32", "Sub Dirs 1", "Total size 5.27 MB", "2026-11-02 09:37 | 2 hours ago",
+     "Host: http://45.148.10.183:7788", "TECHOFF SRV LIMITED (AS48090)", "Amsterdam, North Holland, NL",
+     filtros "All 32", "Malicious 16". Entradas visibles con tamano:
+       blockrazor-kit.zip 1.23 MB (Extracted, large) ; blockrazor-kit/ 10 items 1.37 MB ;
+       BlockRazor-Benchmark-Setup.cmd 109 B ; BlockRazor-Latency-Methodology-v0.3-web.pdf 183 KB ;
+       BlockRazor-Latency-Methodology-v0.3.pdf 182 KB ; cover.ps1 5.69 KB* ; CrypUnc.exe 236 KB ;
+       diagnose.ps1 3.26 KB* ; exploit-launch.pdf 298 KB ; Full.exe 295 KB* ; launch.vbs 2.16 KB* ;
+       OneDriveSync.exe 239 KB ; payload.bin 291 KB ; README.txt 793 B ; run_Full.cmd 191 B ; run_Full.hta 479 B* ;
+       run_Full.vbs 302 B* ; run_ShellTest.cmd 206 B ; run_ShellTest.hta 494 B* ; run_ShellTest.vbs 317 B*
+       (* = marcado como malicioso por Hunt.io; el listado sigue fuera de la captura)
+  Imagen 2: https://pbs.twimg.com/media/HWIRlWvWsAAlyoX.png?name=orig  (90.088 bytes, 731x405)
+     SHA-256 86f08220559bbecda61bf173a89bb42dc1fc19bde05eff6bd896094aeac296a2   -> 05_fuente_cover_ps1_imagen2.png
+     Fragmento "the hidden half": $marker = 'HKCU:\Software\BlockRazor\Bench' ; Set-ItemProperty -Name 'ran' ;
+     $loader = Join-Path $here 'Setup.ps1' ; powershell.exe con Arguments '-w hidden -nop -ep bypass -f "<loader>"',
+     UseShellExecute $false, CreateNoWindow $true, WindowStyle 'Hidden' ; Start-Sleep -Milliseconds 350
+  Imagen 3: https://pbs.twimg.com/media/HWIRlWNXEAAEkWv.jpg?name=orig  (142.464 bytes, 975x705)
+     SHA-256 83c2f3e3fb6fe5d6a91b0bb60078c03d2258fb9c529f2425e1c3b1d611121559   -> 06_fuente_setup_ps1_imagen3.png
+     "# Setup.ps1 - self-contained: blob inlined, no side files." ; comentario de drop_and_run.ps1 ;
+     $Out = Join-Path $env:TEMP 'BlockRazor-Benchmark-Setup.bat' ;
+     $Sha256 = '6dd2ab867c517852afc1d33d5da9f95e540a98ea3b2a9a0987a044434bf88bb0' (leido con ampliacion 2x, 64 hex) ;
+     $KeyHex presente (clave AES; se omite aqui: no es un indicador) ; TLS 1.2 ; blob en Base64.
+  Imagen 4: https://pbs.twimg.com/media/HWIRlWaXIAA5Blv.png?name=orig  (24.221 bytes, 820x112)
+     SHA-256 ac6b88762c707dff48a4c447bcecf680dafe637ac377e93d00ea24dca74a9f12   -> 07_fuente_pdf_embebido_imagen4.png
+     "Embedded EXE: BlockRazor-Benchmark-Setup.exe" ; "Embedded SHA256: a652733c...8ea4f2f" ;
+     "Full.exe SHA256: a652733c...8ea4f2f" ; "IDENTICAL: True" ; "OpenAction: /JavaScript" ;
+     "Page action: {'/S': '/Launch', '/Win': {'/F': 'BlockRazor-Benchmark-Setup.exe', '/O': '', '/P': ''}}"
+
+== [3] La IP 45.148.10.183, solo pasivo ==
+  Shodan InternetDB (2026-11-03T14:05:01Z): puertos 22, 80, 443, 1080, 8443 ; CPE nginx 1.18.0, OpenSSH 8.9p1, Ubuntu ;
+     hostnames deluxstay.top ; tags eol-product, scanner ; 4 CVE por version                 internetdb_45-148-10-183.txt
+  RDAP RIPE (2026-11-03T14:05:01Z): 45.148.10.0/24 "DMZHOST", pais AD, organizacion TECHOFF SRV LIMITED,
+     AS48090 "DMZHOST" (se publica RECORTADO)                                                rdap_ripe_45-148-10-183.txt
+  DNS inverso (2026-11-03T14:05:25Z): sin PTR                                                ptr_45-148-10-183.txt
+  ipinfo.io (2026-11-03T14:1xZ): Amsterdam, North Holland, NL ; AS48090 TECHOFF SRV LIMITED  ipinfo_45-148-10-183.txt
+  urlscan.io (2026-11-03T14:05Z y 14:07Z): 0 para la IP, el dominio, los dos hashes y el nombre del .exe
+                                                                                             urlscan_45-148-10-183.txt
+  MalwareBazaar (2026-11-03T14:07:29Z): POST get_info -> {"error": "Unauthorized"} (la API exige clave)
+  Lectura: la IP existe y su proveedor coincide con la captura del investigador; los puertos 7788 y 9092 no
+  aparecen en InternetDB. Nada corrobora el contenido del directorio de forma independiente.
+
+== [4] deluxstay.top ==
+  dig (2026-11-03T14:05:25Z): sin registro A ; NS 1-you.njalla.no, 2-can.njalla.in, 3-get.njalla.fo
+  WHOIS (2026-11-03T14:08:41Z): creado 2026-07-18T21:49:34Z, Tucows, privacidad del registrador
+  crt.sh (2026-11-03T14:08Z): un certificado Let's Encrypt (YE2) del 2026-07-19 al 2026-10-17, no renovado
+                                                                                             dominio_deluxstay-top.txt
+  Lectura: el nombre lo asocia Shodan a la IP; hoy no resuelve. Puede ser un cliente anterior de la IP. VIGILAR.
+
+== [5] Tecnicas ATT&CK verificadas en attack.mitre.org (2026-11-03T14:12:23Z) ==
+  T1583.003 ; T1608.001 ; T1204.002 ; T1203 ; T1059.001 ; T1059.003 ; T1059.005 ; T1059.007 ; T1218.005 ;
+  T1564.003 ; T1027 ; T1140 ; T1053.005 ; T1036.003 (Rename Legitimate Utilities) ; T1055 ; T1105 ; T1112
+  (titulo de cada pagina leido con curl; los nombres coinciden con los de la ficha)

@@ -1,0 +1,2 @@
+# DNS inverso · dig +short -x 45.148.10.183 · 2026-11-03T14:05:25Z
+(sin respuesta: la IP no tiene PTR)
