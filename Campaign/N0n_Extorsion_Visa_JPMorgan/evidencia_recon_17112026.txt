@@ -1,0 +1,43 @@
+# Recon pasivo N0n · 2026-11-17T19:24:08Z · solo consultas a servicios de terceros (DoH de dns.google, Shodan InternetDB y RIPEstat). Ninguna conexion a la infraestructura del actor.
+
+## DNS por UDP/53 y whois TCP/43: bloqueados desde el equipo de analisis (timeout); se repiten por DoH y RIPEstat mas abajo
+
+## Shodan InternetDB (puertos/etiquetas conocidos por Shodan, sin escanear)
+19:27:09Z 185.157.161.148 -> {"detail":"No information available"}
+19:27:09Z 185.157.161.93 -> {"cpes":[],"hostnames":["185-157-161-93.pool.ovpn.com"],"ip":"185.157.161.93","ports":[80,8089],"tags":[],"vulns":[]}
+19:27:10Z 81.161.239.10 -> {"detail":"No information available"}
+19:27:10Z 188.214.135.130 -> {"detail":"No information available"}
+19:27:11Z 198.13.158.143 -> {"cpes":["cpe:/a:openbsd:openssh:9.6p1","cpe:/o:canonical:ubuntu_linux"],"hostnames":[],"ip":"198.13.158.143","ports":[22],"tags":[],"vulns":[]}
+19:27:11Z 45.132.114.241 -> {"cpes":[],"hostnames":["seed.io"],"ip":"45.132.114.241","ports":[500],"tags":["vpn"],"vulns":[]}
+19:27:11Z 217.18.55.185 -> {"detail":"No information available"}
+19:27:12Z 57.129.54.120 -> {"cpes":["cpe:/o:debian:debian_linux","cpe:/a:python:python:3.13.5","cpe:/o:linux:linux_kernel","cpe:/a:openbsd:openssh:9.2p1"],"hostnames":["ns31764698.ip-57-129-54.eu"],"ip":"57.129.54.120","ports":[22,79,80,111,500],"tags":["vpn"],"vulns":["CVE-2026-7210","CVE-2026-4519","CVE-2025-12084","CVE-2026-3644","CVE-2009-3720","CVE-2025-13462","CVE-2021-32052","CVE-2009-2940","CVE-2026-0864","CVE-2025-12781","CVE-2025-13837","CVE-2020-29396","CVE-2026-3087","CVE-2026-4224","CVE-2025-13836","CVE-2025-6075","CVE-2026-6019","CVE-2026-15308"]}
+19:27:12Z 45.83.220.211 -> {"detail":"No information available"}
+19:27:12Z 185.209.199.73 -> {"detail":"No information available"}
+19:27:12Z 89.37.63.175 -> {"detail":"No information available"}
+
+## DNS por DoH (dns.google/resolve) · 2026-11-17T19:29:50Z
+19:29:50Z A ntpsync.io -> Status 0 ['185.157.161.93']
+19:29:50Z NS ntpsync.io -> Status 0 ['jessica.ns.cloudflare.com.', 'andy.ns.cloudflare.com.']
+19:29:50Z MX ntpsync.io -> Status 0 ['andy.ns.cloudflare.com. dns.cloudflare.com. 2419878713 10000 2400 604800 1800']
+19:29:51Z A n0n-cases.net -> Status 3 ['a.gtld-servers.net. nstld.verisign-grs.com. 1794943763 1800 900 604800 900']
+19:29:51Z NS n0n-cases.net -> Status 3 ['a.gtld-servers.net. nstld.verisign-grs.com. 1794943763 1800 900 604800 900']
+19:29:51Z MX n0n-cases.net -> Status 3 ['a.gtld-servers.net. nstld.verisign-grs.com. 1794943763 1800 900 604800 900']
+19:29:51Z A n0n.to -> Status 3 ['ns.trs-dns.com. trs-ops.tucows.com. 1794943518 1800 900 604800 300']
+19:29:51Z NS n0n.to -> Status 3 ['ns.trs-dns.com. trs-ops.tucows.com. 1794943518 1800 900 604800 300']
+19:29:52Z MX n0n.to -> Status 3 ['ns.trs-dns.com. trs-ops.tucows.com. 1794943518 1800 900 604800 300']
+19:29:52Z A uberip.com -> Status 0 ['51.254.35.55']
+19:29:52Z NS uberip.com -> Status 0 ['ns2.dnsowl.com.', 'ns3.dnsowl.com.', 'ns1.dnsowl.com.']
+19:29:52Z MX uberip.com -> Status 0 ['10 mx.smtp.is.']
+
+## ASN y prefijo (RIPEstat network-info + as-overview; sin contactos personales) · 2026-11-17T19:29:52Z
+19:29:54Z 185.157.161.148 -> AS42675 185.157.160.0/23 | OBEHOSTING Obehosting AB
+19:29:56Z 185.157.161.93 -> AS42675 185.157.160.0/23 | OBEHOSTING Obehosting AB
+19:29:58Z 81.161.239.10 -> AS219474 81.161.239.0/24 | GRAV-AS GravHosting LLC
+19:30:01Z 188.214.135.130 -> AS16125 188.214.128.0/21 | CHERRYSERVERS1-AS UAB "Cherry Servers"
+19:30:02Z 198.13.158.143 -> AS399629 198.13.158.0/24 | BLNWX - BL Networks
+19:30:04Z 45.132.114.241 -> AS213167 45.132.114.0/24 | CHOCIZ-AS Chociz Private Limited
+19:30:06Z 217.18.55.185 -> AS132420 217.18.55.0/24 | E2E-NETWORKS-IN - 282, Sector 19
+19:30:07Z 57.129.54.120 -> AS16276 57.129.0.0/17 | OVH OVH SAS
+19:30:16Z 45.83.220.211 -> AS39351 45.83.220.0/24 | ESAB-AS 31173 Services AB
+19:30:37Z 185.209.199.73 -> AS39351 185.209.199.0/24 | ESAB-AS 31173 Services AB (holder del AS39351 ya consultado en la linea anterior; la 2a consulta a as-overview fue limitada por RIPEstat)
+19:30:43Z 89.37.63.175 -> AS212238 89.37.63.0/24 | CDNEXT Datacamp Limited

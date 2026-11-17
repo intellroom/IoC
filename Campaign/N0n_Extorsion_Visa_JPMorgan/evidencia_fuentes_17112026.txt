@@ -1,0 +1,115 @@
+# Evidencia de fuentes -- N0n, Visa, JPMorgan y proveedores
+# Fecha de consulta: 2026-11-17 (UTC). Lectura con navegador; capturas con Chrome sin interfaz.
+# Cada fuente se resume con palabras propias: no se reproduce el articulo. Los indicadores
+# tecnicos (IP, dominios, hashes, identificadores de AWS) son datos y se copian tal cual.
+# Las capturas citadas estan en esta carpeta; sus SHA-256 van en evidencia.sha256.
+
+[1] Cybernews -- "Visa confirms cyberattack as hackers claim JPMorgan was hit too"
+    URL:      https://cybernews.com/security/visa-jpmorgan-data-breach/
+    Leido:    2026-11-17 ~19:10Z (navegador). Captura 2026-11-17T19:21:48Z -> 03_fuente_cybernews_visa_jpmorgan_17112026.png
+    Publicado: 2026-11-17 (actualizado el mismo dia)
+    Hechos:   N0n lista a Visa y JPMorgan Chase con 48 h para negociar; el grupo da pocos detalles de lo robado.
+              Visa dice a Cybernews que el incidente nacio en un proveedor externo en Asia Pacifico, que sus
+              sistemas no estuvieron involucrados y que no hay indicios de datos de pago afectados; no nombra
+              al proveedor. JPMorgan atribuye su caida de servicio a un error de software y dice no tener
+              evidencia de ciberataque. N0n reclamo Expedia la semana anterior.
+    Nota:     WebFetch recibio HTTP 403; se leyo con navegador.
+
+[2] HookPhish -- ficha del listado "Visa Inc." (espejo del texto del sitio de filtracion)
+    URL:      https://www.hookphish.com/blog/ransomware-group-n0n-hits-visa-inc/
+    Leido:    2026-11-17 ~19:15Z. Captura 2026-11-17T19:21:55Z -> 04_fuente_hookphish_listado_visa_17112026.png
+    Hechos:   listado descubierto el 2026-11-16 12:08 UTC. Datos reclamados: registros de un programa de
+              tarjetahabientes de una red de pagos en mercados de Asia Pacifico (nombre, correo personal y
+              movil), reservas de viajes y restaurantes de tarjetahabientes premium (hoteles, restaurantes,
+              ciudades, fechas y codigos de confirmacion) e historiales de mas de 1,5 millones de
+              interacciones con campanas. Etiqueta del actor: NOT PAID -- EXPOSED.
+    Cruce:    DeXpose (https://www.dexpose.io/n0n-ransomware-group-targets-visa-inc/) repite el mismo
+              listado (perfiles y reservas). Ningun espejo publica muestras.
+
+[3] Wiz Research -- "Trusted by Default: Qubole Cross-Account Access Abused in the Wild"
+    URL:      https://www.wiz.io/blog/qubole-cross-account-access-abused-in-the-wild
+    Leido:    2026-11-17 ~19:19Z. Capturas 2026-11-17T19:21:26Z y 19:23:02Z (pagina larga, recortada a la
+              tabla de IOC) -> 05_fuente_wiz_iocs_qubole_17112026.png
+    Publicado: 2026-11-09; actualizacion del 2026-11-11.
+    Hechos:   entre el 14 y el 26-oct-2026 un actor uso credenciales IAM de la cuenta AWS 805246085872 (la
+              que usa la plataforma Qubole) para asumir roles que los clientes habian creado para confiar en
+              Qubole. Todas las solicitudes llevaban un External ID valido. Desde ahi enumero, leyo Secrets
+              Manager, SSM y variables de Lambda, valido credenciales con TruffleHog (AWS, Entra ID, Okta) y
+              descargo datos de S3. Muchos roles no tenian otro uso: los clientes ya no usaban Qubole.
+              Actualizacion del 11-nov: segun Risky Business, un actor que se hace llamar "n0n" se adjudico la
+              intrusion. Wiz no encontro lazos con otra actividad publica.
+    IOC:      IP 57.129.54.120 (OVH, 15-26 oct), 2001:41d0:70d:7800:: (OVH), 45.83.220.211, 185.209.199.73 y
+              89.37.63.175 (Mullvad); IAM AIDA3W7DIFLYOLTK63SFS (solo actor) y AIDAJYRRH5Y3A7AAJM2HW (actor y
+              trafico legitimo); sesiones quiam-*; cuatro user agents (solo valen junto a otro indicador);
+              sso_agent.iso SHA-256 65f061281c9a712e9502793dc4c5035cae490b84da05f7d4223cefa65ad396e4.
+
+[4] Sentra -- "One Stolen Vendor Key, Every Customer's Data Exposed: Inside the Qubole Supply Chain Attack"
+    URL:      https://sentra.io/blog/breaches/inside-the-qubole-supply-chain-attack
+    Leido:    2026-11-17 ~19:18Z (sin captura: el valor tecnico esta en la tabla de Wiz).
+    Hechos:   decenas de clientes de Qubole afectados; el actor entro desde un servidor de OVH y la VPN Mullvad;
+              cero escrituras (solo lectura); una pasada final bajo respaldos de bases de produccion. Sentra
+              descubrio la campana y la reporto a Wiz, que investigo con Mandiant.
+
+[5] SOCRadar -- "n0n Ransomware: Inside an AI-Assisted Extortion Operation"
+    URL:      https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/
+    Leido:    2026-11-17 ~19:13Z. Capturas 2026-11-17T19:21:51Z y 19:23:30Z (recortada a la tabla de IOC)
+              -> 06_fuente_socradar_iocs_n0n_17112026.png
+    Publicado: 2026-10-28.
+    Hechos:   OpenDIR en 185.157.161.148:8877 (AS42675, Suecia) con el espacio de trabajo de un operador en dos
+              instantaneas (25 y 26-sep-2026): 1.719 archivos, codigo fuente del locker, herramientas y un
+              agente de IA (opencode) con mas de USD 7.216 de uso. Al menos 23 organizaciones en 14 paises;
+              todo acceso documentado fue con credenciales debiles o robadas (stuffing contra 305 FortiGate
+              SSL-VPN, llaves AWS expuestas, RDP/WinRM, paneles de hosting). Patron de presion a terceros:
+              escribio al equipo de seguridad de PayPal por una brecha en su proveedor de contact center.
+              Ola maritima del 12-oct: 38 organizaciones; al menos 21 son clientes de CyberLogitec (sin
+              confirmar). 55 direcciones BTC de rescate, sin transacciones al 16-oct.
+    IOC:      tabla completa copiada en la ficha (IP, dominios, correo, rutas, registro, cuentas, hashes).
+
+[6] Bitdefender -- Threat Debrief noviembre 2026
+    URL:      https://www.bitdefender.com/en-us/blog/businessinsights/bitdefender-threat-debrief-november-2026
+    Consultado por buscador 2026-11-17 (sin captura).
+    Hechos:   el servidor expuesto de N0n muestra algo mas de 20 victimas reales frente a mas de 100 listadas;
+              Bitdefender retiro 126 entradas de N0n de su conteo de octubre y tiene confianza alta en que el
+              grupo exagera sus operaciones.
+
+[7] Secritic -- "n0n Extortion JPMorgan Visa Mastercard Walmart: What's Real?" (2026-11-16)
+    URL:      https://secritic.com/2026/11/16/n0n-extortion-jpmorgan-visa-mastercard-walmart-whats-real/
+    Hechos:   ola de 22 organizaciones hacia las 12:09 UTC del 16-nov (Visa, JPMorgan, Mastercard, Walmart,
+              Procter & Gamble, The ODP Corporation, Medline, Nielsen, Validity, BoxLunch y otras). Listado de
+              JPMorgan: interacciones de campanas de un programa de tarjeta premium "Reserve", directorio de
+              miembros con etiquetas de programa y codigos postales, plantillas de correo de marca. Segun las
+              alertas de Hackmanac (pendientes de verificacion), los listados de Visa y Mastercard incluyen que
+              banco emitio la tarjeta de cada cliente. La mezcla de marcas con proveedores de datos de
+              marketing (Nielsen, Validity) sugiere un proveedor compartido; no verificado.
+
+[8] Mallory -- "n0n Lists 59 Organizations in Unverified Data-Theft Extortion Claims"
+    URL:      https://mallory.ai/stories/01a1e58a-9cf9-7c80-874d-15ee843d4c16
+    Hechos:   59 organizaciones en 11 paises el 16-nov (incluye Eli Lilly y Servier). El 9-nov N0n publico 46
+              marcadores numerados; "Company #150" resulto ser JPMorgan Chase. Linea de tiempo: LiveRamp
+              listada el 11-nov; Expedia el 9-nov; 159 Solutions (analitica farmaceutica) el 9-nov.
+
+[9] Expedia (via Skift y Forbes, 12 y 13-nov-2026)
+    URL:      https://skift.com/2026/11/12/expedia-confirms-cyberattack-through-third-party-vendor/
+    Hechos:   Expedia confirma un ataque a la cadena de suministro: los atacantes comprometieron un proveedor
+              externo de plataforma de datos y usaron su acceso de confianza para llegar a varias empresas.
+              No nombra al proveedor ni confirma las cifras de N0n. Investigadores de Wiz y Sentra lo asocian
+              a Qubole (sin confirmacion de Expedia).
+
+[10] CyPro -- "LiveRamp Breach Claim by N0n Remains Unverified" (2026-11-11)
+    URL:      https://cypro.co.uk/insights/cyber-bulletins/liveramp-breach-claim-by-n0n-remains-unverified/
+    Hechos:   N0n reclama 39.055 archivos de grafo de identidad (2,2 TB), 1.006 archivos de entrega de
+              audiencias de clientes (220,5 GB) y 19,2 millones de identidades de correo con hash. Sin
+              muestras ni confirmacion de LiveRamp.
+
+[11] ransomware.live -- grupo N0n
+    URL:      https://www.ransomware.live/group/n0n  y  https://api.ransomware.live/v2/group/n0n
+    Consulta: API 2026-11-17T19:16:44Z -> ransomwarelive_api_group_n0n_17112026.json (respuesta cruda).
+              Pagina: captura 2026-11-17T19:22:15Z -> 07_fuente_ransomwarelive_n0n_17112026.png
+    Hechos:   un sitio de filtracion (.onion) en linea, revisado el 2026-11-17 18:44. La pagina dice que los
+              detalles de las victimas de este grupo NO se publican; /v2/groupvictims/n0n responde 404.
+
+[12] Datos propios -- master del Panorama de Amenazas LATAM (Intellroom)
+    Consulta: 2026-11-17 ~19:12Z sobre el CSV maestro local.
+    Hechos:   11 victimas de N0n en LATAM entre el 18-sep y el 24-oct-2026, todas via ransomware.live:
+              Brasil 7 (cuatro operadores portuarios el 12-oct), Ecuador 2, Argentina 1, Venezuela 1.
+              Ninguna en Chile.

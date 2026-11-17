@@ -18,6 +18,12 @@ https://github.com/intellroom/IoC#macfinger_clickfix_macos
 
 Ordenadas de la más reciente a la más antigua.
 
+### N0n_Extorsion_Visa_JPMorgan
+
+**2026-11-17** · El grupo de extorsión **N0n** listó a **Visa** y **JPMorgan Chase** el 16-11-2026 (ola de 22 organizaciones, 48 horas para negociar). Visa confirma un incidente en **un proveedor externo en Asia Pacífico**, sin datos de tarjeta afectados; JPMorgan atribuye su caída a un error de software. El vector documentado de N0n son los **proveedores**: credenciales de la cuenta AWS de **Qubole** usadas contra roles de sus clientes (Wiz, Sentra, Mandiant; N0n se adjudicó la intrusión). Indicadores: 5 VPS del actor, `ntpsync[.]io` (activo), el sitio en Tor, consultas de CloudTrail, hashes del locker y de `sso_agent.iso` y 55 wallets sin movimientos. El vínculo entre Qubole y el proveedor de Visa no está demostrado. Sin víctimas chilenas conocidas
+
+[Carpeta](Campaign/N0n_Extorsion_Visa_JPMorgan) · [iocs.txt](Campaign/N0n_Extorsion_Visa_JPMorgan/iocs.txt)
+
 ### OpenDir_BlockRazor_Loader
 
 **2026-11-02** · Directorio abierto (`45[.]148[.]10[.]183:7788`, TECHOFF SRV LIMITED, AS48090, Ámsterdam) que un investigador (@Yusufcancakiir) halló con Hunt.io: 22 artefactos que se presentan como un kit de benchmark de latencia de transacciones con la marca **BlockRazor** y que, según su análisis estático, son un cargador multietapa (PDF con JavaScript y `/Launch`, PowerShell oculto con carga AES-CBC, tarea programada `xJR`, PowerShell copiado como `jpbE.exe`, shellcode inyectado y descargas en el puerto 9092). Indicadores: la IP y el SHA-256 de `Full.exe`; el investigador no confirma infección ni C2 final. **v2, hallazgo propio:** el puerto 80 de la misma IP sirve un panel «c3z1r // VANITY» para generar direcciones de billetera parecidas (envenenamiento de direcciones). El post no menciona Chile

@@ -1,0 +1,266 @@
+================================================================================
+  CYBER INTELLIGENCE ALERT: N0n lista a Visa y JPMorgan; el vector apunta a proveedores
+  Extorsion de datos via terceros (Qubole documentado; proveedor de Visa en Asia Pacifico sin nombre)
+================================================================================
+Fecha del analisis: 2026-11-17
+TLP: CLEAR
+Version: v1
+Origen: articulo de Cybernews del 2026-11-17, contrastado con Wiz, Sentra, SOCRadar, Bitdefender,
+        ransomware.live, espejos del sitio de filtracion y datos propios (master del Panorama LATAM)
+Alcance: 100% pasivo. Intellroom no visito el sitio de filtracion, no descargo datos ni contacto
+         la infraestructura del actor.
+Defanged: [.] = punto ; hxxp = http
+
+--------------------------------------------------------------------------------
+RESUMEN
+--------------------------------------------------------------------------------
+El 16-nov-2026, hacia las 12:08 UTC, el grupo de extorsion N0n agrego a Visa y a JPMorgan Chase a su
+sitio de filtracion en Tor, dentro de una ola de 22 organizaciones (Mastercard, Walmart, Procter &
+Gamble, Nielsen, Validity, entre otras) y con 48 horas para negociar. Ese dia nombro en total 59
+organizaciones en 11 paises.
+
+Lo confirmado por las empresas:
+  - Visa: el incidente nacio en un PROVEEDOR EXTERNO EN ASIA PACIFICO. Sus sistemas no estuvieron
+    involucrados y no hay indicios de datos de pago afectados. No nombra al proveedor.
+  - JPMorgan Chase: su caida de servicio fue un error de software; no tiene evidencia de ciberataque.
+
+Lo que dice el actor (sin verificar): los listados describen datos de marketing y beneficios, no datos
+de tarjeta. Visa: perfiles de tarjetahabientes de Asia Pacifico (nombre, correo, movil), reservas de
+viajes y restaurantes de clientes premium e historiales de campanas (mas de 1,5 millones de
+interacciones). JPMorgan: interacciones de campanas de un programa premium "Reserve", directorio de
+miembros y plantillas de correo. Segun alertas de Hackmanac, los de Visa y Mastercard incluyen QUE
+BANCO EMITIO cada tarjeta.
+
+El hallazgo que importa es el VECTOR: N0n entra por proveedores y lista a los clientes del proveedor.
+El caso documentado con IOC es Qubole: entre el 14 y el 26-oct-2026 un actor uso credenciales de la
+cuenta AWS de Qubole para asumir roles que decenas de clientes habian creado para Qubole, muchos ya en
+desuso (Wiz, Sentra, Mandiant). Wiz actualizo el 11-nov: N0n se adjudico esa intrusion. Expedia
+confirmo un ataque via un "proveedor externo de plataforma de datos". El vinculo entre Qubole y el
+proveedor de Visa o JPMorgan NO esta demostrado.
+
+--------------------------------------------------------------------------------
+POR QUE IMPORTA
+--------------------------------------------------------------------------------
+- Para un banco emisor el riesgo no es la red de pagos, es el tercero que guarda datos de marketing,
+  beneficios o fidelizacion de sus clientes. Si los listados son autenticos, un tarjetahabiente
+  premium queda expuesto con nombre, correo, movil, reservas y banco emisor: material ideal para
+  phishing dirigido que cita beneficios reales.
+- El patron se repite en todo el historial de N0n: CyberLogitec (38 empresas maritimas), el proveedor
+  de contact center de PayPal, 159 Solutions (17 farmaceuticas), Qubole (Expedia y otros), LiveRamp.
+- La defensa es de inventario: roles de confianza de proveedores olvidados, llaves de integracion y
+  datos de clientes en manos de terceros.
+- Matiz: Bitdefender encontro evidencia de algo mas de 20 victimas reales frente a mas de 100 listadas.
+  Un listado de N0n no prueba una intrusion.
+
+--------------------------------------------------------------------------------
+LINEA DE TIEMPO (UTC)
+--------------------------------------------------------------------------------
+2026-09-18  N0n empieza a listar victimas. Primeras de LATAM en nuestro master: Konnatus (BR),
+            Ministerio de Educacion (AR), Inter (VE).
+2026-09-25  SOCRadar encuentra el OpenDIR del operador en 185.157.161[.]148:8877 (instantaneas 25 y 26-sep).
+2026-10-08  a 2026-10-11: otro actor prueba llaves AWS de clientes creadas para Qubole (Wiz; sin vinculo
+            demostrado con lo siguiente).
+2026-10-12  Ola maritima: 38 organizaciones; al menos 21 clientes de CyberLogitec (sin confirmar).
+2026-10-14  a 2026-10-26: AssumeRole desde la cuenta de Qubole en entornos de clientes (Wiz, Sentra, Mandiant).
+2026-11-09  Wiz y Sentra publican. N0n lista a Expedia y 46 marcadores numerados ("Company #150" = JPMorgan).
+2026-11-10  Bitdefender: ~20 victimas reales frente a >100 listadas.
+2026-11-11  N0n lista a LiveRamp. Wiz actualiza: N0n se adjudica la intrusion de Qubole (via Risky Business).
+2026-11-12  Expedia confirma un ataque a la cadena de suministro via un proveedor de plataforma de datos.
+2026-11-16  12:08 UTC: ola de 22 organizaciones con Visa, JPMorgan, Mastercard y Walmart (59 en el dia).
+2026-11-17  Visa y JPMorgan responden a Cybernews. ransomware.live deja de publicar el detalle de las
+            victimas de N0n. Las 55 wallets de rescate siguen sin movimientos.
+
+--------------------------------------------------------------------------------
+QUE SE OBSERVO
+--------------------------------------------------------------------------------
+1. Acceso: siempre con credenciales validas, sin exploits (SOCRadar). Stuffing contra 305 FortiGate
+   SSL-VPN por proxies residenciales (cookie APBSID=n0n), llaves AWS expuestas, RDP/WinRM debiles,
+   paneles de hosting con sesiones reutilizadas.
+2. Proveedor como puente (Qubole, Wiz): AssumeRole desde la cuenta 805246085872 con External ID valido,
+   desde IP de Mullvad y de un VPS de OVH. Sesiones "quiam-enum", "quiam-scope-full". Ninguna escritura.
+3. Recoleccion: Secrets Manager, SSM Parameter Store, variables de Lambda y user data de EC2. TruffleHog
+   valida las llaves halladas contra AWS, Entra ID y Okta. Descarga de buckets S3 completos.
+4. Herramientas: agente de IA opencode con 154 modelos y mas de USD 7.216 de uso; locker AES-256-CBC en
+   C++ (Windows, Linux, PowerShell) con llave fija por build; donde no cifra, borra datos y respaldos.
+5. Extorsion: sitio en Tor con cuenta regresiva, sala de negociacion que exige 10% por adelantado,
+   correos desde notice@n0n-cases[.]net y presion a clientes, MSP, sindicatos y prensa.
+6. Recon propio del 17-nov (pasivo):
+   - ntpsync[.]io SIGUE RESOLVIENDO a 185.157.161[.]93, nodo de la VPN comercial OVPN
+     (PTR 185-157-161-93[.]pool[.]ovpn[.]com, AS42675 Obehosting AB). 185.157.161[.]148 esta en el
+     mismo /23: probable salida de OVPN, no confirmado.
+   - n0n-cases[.]net y n0n[.]to ya no resuelven en el DNS publico.
+   - uberip[.]com: dominio de correo desechable de mail.tm, compartido por cualquier usuario.
+   - 57.129.54[.]120 (OVH): Shodan ve Debian con Python 3.13.5 y OpenSSH 9.2p1, coherente con el user
+     agent principal del actor (python 3.13.5, kernel deb13).
+   - 55 wallets BTC de rescate: 0 transacciones al 17-nov-2026 (mempool.space).
+
+--------------------------------------------------------------------------------
+INDICADORES
+--------------------------------------------------------------------------------
+VPS del actor (bloqueo; confianza media, revisar el 2026-12-17)
+  57.129.54[.]120      OVH AS16276. IP principal del ataque via Qubole, 15 al 26-oct (Wiz). Hospedo sso_agent.iso
+  81.161.239[.]10      GravHosting AS219474. Servidor "monster": deposito de lo robado, C2 de implantes, :8455 (SOCRadar)
+  188.214.135[.]130    Cherry Servers AS16125. Nodo "raas": backend del sitio de filtracion, :8898 y :8899 (SOCRadar)
+  198.13.158[.]143     BL Networks AS399629. Pivote SSH sobre Tor hacia tenants SaaS de victimas (SOCRadar)
+  217.18.55[.]185      E2E Networks AS132420 (India). LLM propio en el puerto 11434 (SOCRadar)
+
+Dominios del actor
+  ntpsync[.]io         dominio de camuflaje del beacon; activo hoy (A 185.157.161[.]93, NS Cloudflare)
+  n0n-cases[.]net      remitente de los correos de extorsion (notice@n0n-cases[.]net); hoy NXDOMAIN
+  n0n[.]to             espejo clearnet del sitio de filtracion; hoy NXDOMAIN
+  nongzecboljwv3yfndkggsybsglfrkffw7bvk2zemuteoxe6etpusnad[.]onion   sitio de filtracion (Tor), en linea
+
+Salidas de VPN y servicios compartidos (vigilar, no bloquear a ciegas)
+  185.157.161[.]148    Obehosting AS42675. Workspace del operador, :8877 (SOCRadar). Mismo /23 que OVPN
+  185.157.161[.]93     Obehosting AS42675, PTR pool[.]ovpn[.]com (VPN OVPN). Origen de ntpsync[.]io
+  45.132.114[.]241     Chociz AS213167, PTR seed[.]io, Shodan la marca VPN. "Scrub-list" del operador (SOCRadar)
+  45.83.220[.]211      Mullvad (31173 Services AB AS39351). AssumeRole 14 y 15-oct (Wiz)
+  185.209.199[.]73     Mullvad (AS39351). Barrido de AssumeRole 18 al 21-oct (Wiz)
+  89.37.63[.]175       Mullvad (Datacamp AS212238). AssumeRole 25-oct (Wiz)
+  2001:41d0:70d:7800:: OVH. Enumeracion y validacion de credenciales 16 al 24-oct (Wiz)
+  uberip[.]com         correo desechable de mail.tm usado por el actor (SOCRadar)
+
+Identidad en AWS (solo para quien tiene o tuvo integracion con Qubole)
+  805246085872                 cuenta AWS que usa Qubole. Legitima: alertar solo con IP de origen no-AWS
+  AIDA3W7DIFLYOLTK63SFS        usuario IAM visto solo en actividad del actor: cualquier uso es alerta
+  AIDAJYRRH5Y3A7AAJM2HW        usuario IAM con trafico legitimo; alertar solo con IP de origen no-AWS
+  quiam-*                      nombres de sesion del actor (quiam-enum, quiam-scope-full)
+
+Archivos y hashes
+  sso_agent.iso  SHA-256 65f061281c9a712e9502793dc4c5035cae490b84da05f7d4223cefa65ad396e4
+                 SHA-1   1c7437dac21630f53c0b888b50662c6487e23fd7
+                 MD5     086d4a83181971e883c53a4c44f46da2
+                 ISO Linux arrancable; consulta 57.129.54[.]120 por TCP 23458 durante 90 min y reinicia (Wiz)
+  nenc.exe       SHA-1   dc82e9c22c4a06c6bc03701fce2b55f4f490c651   locker de Windows (SOCRadar)
+  nenc.cpp       SHA-256 d1fd3a8ac4ada74b8ccbcdf5134797acff401b7fb50e16549b337781dfe1a486   fuente, locker Windows v1
+  nenc2.cpp      SHA-256 340172627cdf40927784956be784bd2b3f5d1584cb79cf31064f387bbe9acb28   fuente, locker Windows v2
+  nenc2l.cpp     SHA-256 886b3608d05069d314fa6300404de6627f96b13a95c5633f6c91dfc2a545ac87   fuente, locker Linux
+  Extension *.n0n y *.n0n.tmp ; nota n0n_READ_ME* ; carpeta C:\Users\Public\n0n\
+  Registro HKLM\Software\Microsoft\Windows\CurrentVersion\Run : n0nNote
+  Cuentas ocultas svc_upd ("Software Update"), svc_reg ("Registry Service"), svc<nombre>, con UserList=0
+
+Wallets BTC de rescate (55, publicadas por SOCRadar; 0 movimientos al 2026-11-17)
+  lista completa en iocs.txt y en evidencia_wallets_17112026.txt
+
+--------------------------------------------------------------------------------
+LO QUE NO ES UN IOC
+--------------------------------------------------------------------------------
+- visa.com, jpmorganchase.com, chase.com, mastercard.com, walmart.com, expedia.com, liveramp.com,
+  validity.com, zetaglobal.com: son las marcas nombradas por el actor. No bloquear.
+- qubole.com y la cuenta AWS 805246085872 en si: son del proveedor legitimo. Bloquear la cuenta rompe
+  las integraciones vigentes. Lo que se revisa es el rol de confianza y la IP de origen.
+- mullvad.net, ovpn.com y sus rangos completos: VPN comerciales con miles de usuarios.
+- Los user agents de Boto3, aws-cli y TruffleHog por si solos: son herramientas comunes y TruffleHog
+  tambien lo usan equipos de seguridad. Solo valen junto a una IP o identidad de esta lista.
+- El External ID de una integracion: se registra en texto plano en CloudTrail; no es un secreto.
+- ransomware.live, hookphish.com, dexpose.io, cybernews.com: fuentes de la noticia.
+
+--------------------------------------------------------------------------------
+PISTAS HACIA LOS PROVEEDORES
+--------------------------------------------------------------------------------
+1. Qubole (plataforma de big data en la nube). DOCUMENTADO con IOC (Wiz, Sentra, Mandiant) y
+   adjudicado por N0n. Decenas de clientes afectados, muchos que ya no usaban Qubole. Expedia confirma
+   un proveedor de plataforma de datos sin nombrarlo.
+2. LiveRamp (resolucion de identidad y audiencias). Listado el 11-nov: 2,2 TB de grafo de identidad,
+   1.006 archivos de audiencias de clientes y 19,2 millones de correos con hash. Sin verificar. Los
+   archivos de audiencias de clientes son justo donde aparecerian campanas de emisores y marcas.
+3. Validity, Zeta Global y Nielsen (datos de marketing y correo). En la misma ola que Visa y JPMorgan.
+   Validity: 5 millones de registros de "identity matchkey", ataque estimado el 9-nov. Varios analistas
+   leen la mezcla como un proveedor compartido de datos de marketing. Sin verificar.
+4. Proveedor de Visa en Asia Pacifico. Visa confirma que existe y no lo nombra. Por el tipo de datos
+   (reservas de viajes y restaurantes premium, campanas, banco emisor) calza con una plataforma de
+   beneficios premium, conserjeria o campanas. INFERIDO; ninguna fuente publica lo identifica.
+   No confundir con el incidente de la conserjeria John Paul (Francia, agosto 2026): es otro evento
+   y no hay nada que lo una a N0n.
+5. Precedentes del mismo actor: CyberLogitec (software maritimo, Corea), el proveedor de contact
+   center de PayPal, 159 Solutions (analitica farmaceutica), ChiBiTek (MSP), Dediserve (hosting).
+
+--------------------------------------------------------------------------------
+EVALUACION DE LA FUENTE (Admiralty)
+--------------------------------------------------------------------------------
+- Declaraciones de Visa y JPMorgan a Cybernews: A2 (la propia empresa, medio establecido).
+- Wiz, Sentra (con Mandiant), SOCRadar, Bitdefender: B2 (investigacion propia con datos primarios).
+- Listados de N0n vistos en espejos (HookPhish, DeXpose, Hackmanac): C3 para "el listado existe";
+  E4 para el contenido que el actor dice tener (historial de exageracion documentado).
+- Vinculo entre Qubole y el proveedor de Visa o JPMorgan: sin evidencia (hipotesis).
+
+--------------------------------------------------------------------------------
+MITRE ATT&CK (IDs verificados; asignacion tomada de Wiz y SOCRadar)
+--------------------------------------------------------------------------------
+T1199      Trusted Relationship (rol de confianza del proveedor)
+T1078.004  Valid Accounts: Cloud Accounts
+T1110.004  Brute Force: Credential Stuffing (FortiGate SSL-VPN)
+T1133      External Remote Services
+T1087.004  Account Discovery: Cloud Account ; T1580 Cloud Infrastructure Discovery ; T1619 Cloud Storage Object Discovery
+T1555.006  Credentials from Password Stores: Cloud Secrets Management Stores
+T1552      Unsecured Credentials (variables de Lambda, user data de EC2)
+T1530      Data from Cloud Storage
+T1567.002  Exfiltration Over Web Service: Exfiltration to Cloud Storage
+T1486      Data Encrypted for Impact ; T1485 Data Destruction ; T1490 Inhibit System Recovery
+
+--------------------------------------------------------------------------------
+ACCIONES RECOMENDADAS
+--------------------------------------------------------------------------------
+1. Inventariar terceros que guardan datos de clientes de tarjeta para marketing, beneficios,
+   conserjeria o fidelizacion, y pedirles por escrito si estan afectados por N0n, Qubole o LiveRamp.
+2. AWS: listar todo rol cuya politica de confianza permite una cuenta externa. Borrar los de
+   integraciones que ya no se usan. A los vigentes, agregar aws:SourceIp o aws:SourceVpce.
+3. Si hubo integracion con Qubole: revisar CloudTrail desde el 2026-10-01 con las consultas de la
+   seccion INDICADORES y rotar todo secreto, parametro y variable de Lambda que el rol podia leer.
+   Rotar no corta sesiones ya emitidas: revocarlas.
+4. FortiGate SSL-VPN: alertar por /remote/logincheck con la cookie APBSID=n0n y por volumen de
+   intentos desde proxies residenciales; MFA resistente a phishing.
+5. Preparar a clientes y canales ante phishing que cite beneficios premium, reservas o campanas.
+6. Bloquear los VPS y dominios del actor con fecha de revision; dejar las VPN en vigilancia.
+
+--------------------------------------------------------------------------------
+LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
+--------------------------------------------------------------------------------
+- Si el sitio de filtracion ya publico datos de Visa o JPMorgan: no se visito el .onion.
+- La hora de inicio del plazo de 48 horas: Cybernews no la da. Si corre desde el listado, vence
+  hacia el 2026-11-18 12:08 UTC. Los espejos ya muestran la etiqueta NOT PAID -- EXPOSED.
+- El nombre del proveedor de Visa en Asia Pacifico.
+- Si Mastercard confirmo o nego algo.
+- Si alguna victima es chilena: ninguna fuente lo dice y nuestro master no tiene victimas de N0n
+  en Chile.
+
+--------------------------------------------------------------------------------
+CORRELACION
+--------------------------------------------------------------------------------
+Misma categoria (actor que usa un tercero o una consola expuesta para llegar a muchas victimas) que
+Campaign/ShinyHunters_Okta_Report_Domains y Campaign/OpenDir_AD_Toolkit. Es correspondencia de tipo
+de amenaza, no de identidad: no hay infraestructura compartida.
+
+--------------------------------------------------------------------------------
+EVIDENCIA
+--------------------------------------------------------------------------------
+01_flujo_ataque.png                              cadena del ataque
+02_modelo_diamante.png                           Modelo del Diamante con panel de IOC
+03_fuente_cybernews_visa_jpmorgan_17112026.png   articulo (cabecera y puntos clave)
+04_fuente_hookphish_listado_visa_17112026.png    espejo del listado de Visa
+05_fuente_wiz_iocs_qubole_17112026.png           tabla de IOC de Wiz
+06_fuente_socradar_iocs_n0n_17112026.png         tabla de IOC de SOCRadar
+07_fuente_ransomwarelive_n0n_17112026.png        ransomware.live sin detalle de victimas
+evidencia_fuentes_17112026.txt                   cada fuente con URL, hora UTC y hechos tomados
+evidencia_recon_17112026.txt                     DNS por DoH, ASN (RIPEstat) y Shodan InternetDB
+evidencia_wallets_17112026.txt                   saldo de las 55 wallets (mempool.space)
+ransomwarelive_api_group_n0n_17112026.json       respuesta cruda de la API de ransomware.live
+evidencia.sha256                                 sumas SHA-256 de todo lo anterior
+
+--------------------------------------------------------------------------------
+FUENTES
+--------------------------------------------------------------------------------
+hxxps://cybernews[.]com/security/visa-jpmorgan-data-breach/
+hxxps://www.wiz[.]io/blog/qubole-cross-account-access-abused-in-the-wild
+hxxps://sentra[.]io/blog/breaches/inside-the-qubole-supply-chain-attack
+hxxps://socradar[.]io/blog/n0n-ransomware-ai-assisted-extortion/
+hxxps://www.bitdefender[.]com/en-us/blog/businessinsights/bitdefender-threat-debrief-november-2026
+hxxps://secritic[.]com/2026/11/16/n0n-extortion-jpmorgan-visa-mastercard-walmart-whats-real/
+hxxps://mallory[.]ai/stories/01a1e58a-9cf9-7c80-874d-15ee843d4c16
+hxxps://skift[.]com/2026/11/12/expedia-confirms-cyberattack-through-third-party-vendor/
+hxxps://cypro[.]co[.]uk/insights/cyber-bulletins/liveramp-breach-claim-by-n0n-remains-unverified/
+hxxps://www.hookphish[.]com/blog/ransomware-group-n0n-hits-visa-inc/
+hxxps://www.ransomware[.]live/group/n0n
+
+Intellroom Threat Intelligence. Analisis pasivo: no se contacto la infraestructura del actor ni se
+descargo nada. Las ideas de deteccion son hipotesis: validar antes de desplegar.
