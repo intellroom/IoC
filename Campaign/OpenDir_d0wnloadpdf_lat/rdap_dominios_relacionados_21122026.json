@@ -1,0 +1,100 @@
+{
+ "gestordocumental.lat": {
+  "registro": "2026-12-11T17:09:05.0Z",
+  "cambio": "2026-12-11T17:10:36.0Z",
+  "vence": "2027-12-11T23:59:59.0Z",
+  "registrador": "NameSilo, LLC",
+  "estado": [
+   "server transfer prohibited",
+   "client transfer prohibited"
+  ],
+  "ns": [
+   "aiden.ns.cloudflare.com",
+   "gina.ns.cloudflare.com"
+  ]
+ },
+ "documentacaofiscal.online": {
+  "registro": "2026-12-12T07:31:06.497Z",
+  "cambio": "2026-12-17T07:31:33.110Z",
+  "vence": "2027-12-12T07:31:06.497Z",
+  "registrador": "Nicnames, Inc.",
+  "estado": [
+   "client transfer prohibited"
+  ],
+  "ns": [
+   "tegan.ns.cloudflare.com",
+   "louis.ns.cloudflare.com"
+  ]
+ },
+ "suportechatpj.online": {
+  "registro": "2026-12-16T17:54:18.335Z",
+  "cambio": "2026-12-21T17:55:14.168Z",
+  "vence": "2027-12-16T17:54:18.335Z",
+  "registrador": "Nicnames, Inc.",
+  "estado": [
+   "client transfer prohibited"
+  ],
+  "ns": [
+   "rudy.ns.cloudflare.com",
+   "ines.ns.cloudflare.com"
+  ]
+ },
+ "ativarmodulo.online": {
+  "registro": "2026-11-17T19:20:51.583Z",
+  "cambio": "2026-12-02T19:21:39.147Z",
+  "vence": "2027-11-17T19:20:51.583Z",
+  "registrador": "Nicnames, Inc.",
+  "estado": [
+   "client transfer prohibited",
+   "client hold"
+  ],
+  "ns": [
+   "paul.ns.cloudflare.com",
+   "grannbo.ns.cloudflare.com"
+  ]
+ },
+ "koliza.com": {
+  "registro": "2017-06-24T07:58:03Z",
+  "cambio": "2026-05-25T06:22:19Z",
+  "vence": "2027-06-24T07:58:03Z",
+  "registrador": "Hosting Concepts B.V. d/b/a Registrar.eu",
+  "estado": [
+   "client transfer prohibited"
+  ],
+  "ns": [
+   "dns1.hostiq.ua",
+   "dns2.hostiq.ua"
+  ]
+ },
+ "judm-pdf.lat": {
+  "registro": "2026-11-03T12:04:13.0Z",
+  "cambio": "2026-12-14T10:43:25.0Z",
+  "vence": "2027-11-03T23:59:59.0Z",
+  "registrador": "NameSilo, LLC",
+  "estado": [
+   "server hold",
+   "server transfer prohibited",
+   "client hold",
+   "client transfer prohibited"
+  ],
+  "ns": [
+   "anton.ns.cloudflare.com",
+   "ollie.ns.cloudflare.com"
+  ]
+ },
+ "pdf-unico.lat": {
+  "registro": "2026-11-13T17:45:31.0Z",
+  "cambio": "2026-12-14T14:25:38.0Z",
+  "vence": "2027-11-13T23:59:59.0Z",
+  "registrador": "NameSilo, LLC",
+  "estado": [
+   "server hold",
+   "server transfer prohibited",
+   "client transfer prohibited"
+  ],
+  "ns": [
+   "laila.ns.cloudflare.com",
+   "rick.ns.cloudflare.com"
+  ]
+ }
+}

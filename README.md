@@ -20,7 +20,7 @@ Ordenadas de la más reciente a la más antigua.
 
 ### OpenDir_d0wnloadpdf_lat
 
-**2026-12-21** · **OpenDIR reportado** en `d0wnloadpdf[.]lat/files`, dominio registrado ese mismo día (NameSilo, Cloudflare): VirusTotal lo marca 5/92 (Google Safe Browsing: phishing) y le liga un ZIP y un VBS Valyria / Druvzi con nombre `Documentos.pdf-XXXXXX` (22/64 y 23/61); la ruta `/d/<token>?r=` y el 403 a sandboxes repiten pdf-unico.lat. **El listado no se vio** (advertencia «Suspected Phishing» de Cloudflare): es una v1 con lo verificable. Un usuario de VirusTotal lo vincula con Mispadu y con `remoto[.]painelst[.]com` (no verificado). Sin víctimas conocidas
+**2026-12-21** · **OpenDIR confirmado** en `d0wnloadpdf[.]lat/files` (v2): no es un dominio suelto sino el **servidor de señuelos**, con 333 carpetas (259 nombres de dominio y 73 sondas), entre ellas `judm-pdf.lat` y `pdf-unico.lat`. Por nombre hay 34 de Chile (SII, Poder Judicial, PDI), 129 de Brasil y 3 de Ecuador, y **dos subdominios con la marca Santander**. Dos dominios del listado resuelven directo a `72[.]167[.]150[.]114`, la IP de `remoto[.]painelst[.]com` (C2 de Mispadu ya publicado), y urlscan vio otros dos en ella: es probable que sea el origen oculto. El dominio nació el 21-12 (NameSilo, Cloudflare; ZIP y VBS Valyria / Druvzi `Documentos.pdf-XXXXXX`). **Mispadu no está verificado** (no se ha visto la carga). Sin víctimas conocidas
 
 [Carpeta](Campaign/OpenDir_d0wnloadpdf_lat) · [iocs.txt](Campaign/OpenDir_d0wnloadpdf_lat/iocs.txt)
 

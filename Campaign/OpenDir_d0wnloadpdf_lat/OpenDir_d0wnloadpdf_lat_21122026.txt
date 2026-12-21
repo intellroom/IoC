@@ -1,175 +1,236 @@
 ================================================================================
-  OPENDIR REPORTADO EN d0wnloadpdf.lat (/files) : DOMINIO DE ENTREGA DE ZIP Y VBS ESTILO MISPADU
-  Dominio registrado el 2026-12-21 07:11 UTC (NameSilo, DNS de Cloudflare)
+  OPENDIR EN d0wnloadpdf.lat (/files) : SERVIDOR DE SENUELOS ZIP Y VBS ESTILO MISPADU
+  333 carpetas (259 dominios y 73 sondas); Chile, Brasil y Ecuador por nombre
 ================================================================================
 Fecha del hallazgo : 2026-12-21
 Origen             : la URL d0wnloadpdf.lat/files le llego al analista de Intellroom como un OpenDIR; la fuente
-                     original no se conoce. Que /files sea un OpenDIR NO esta verificado (ver abajo).
-Contrastado por    : Intellroom, 2026-12-21 18:16 a 18:25 UTC (solo fuentes pasivas y un GET a la URL pedida)
-Version            : v1 (2026-12-21). El contenido del listado queda pendiente.
+                     original no se conoce.
+Contrastado por    : Intellroom, 2026-12-21. v1 (18:16 a 18:25 UTC): fuentes pasivas y un GET. v2 (18:56 a 19:02 UTC):
+                     listado y capturas del analista, DNS, RDAP y urlscan.
+Version            : v2 (2026-12-21). La v1 no pudo ver el listado; el analista lo abrio en su navegador y paso a mano la
+                     advertencia de Cloudflare. Las consultas automaticas de Intellroom no la rodearon.
 TLP:CLEAR
-Confianza          : dominio nuevo, malicioso segun 5 motores y aviso de Cloudflare = ALTA ;
-                     los dos archivos que lo contactan (VirusTotal) = ALTA ;
-                     parecido de kit con judm-pdf.lat y pdf-unico.lat = MEDIA ;
-                     atribucion a Mispadu y relacion con remoto.painelst.com = BAJA (un comentario de VirusTotal) ;
-                     contenido de /files = NO VISTO ; segunda etapa = DESCONOCIDA ; victimas = NINGUNA CONOCIDA
+Confianza          : /files es un OpenDIR con 333 carpetas (lo vio el analista) = ALTA ;
+                     d0wnloadpdf.lat es malicioso (5 motores de VirusTotal y aviso de Cloudflare) = ALTA ;
+                     4 dominios del listado se vieron en la IP de remoto.painelst.com (DNS y urlscan) = ALTA ;
+                     que 72.167.150.114 sea el origen de d0wnloadpdf.lat = MEDIA (inferido, no hay contacto directo) ;
+                     parecido de kit con judm-pdf.lat y pdf-unico.lat (ambos tienen carpeta aqui) = ALTA ;
+                     que sea Mispadu = BAJA (un comentario de VirusTotal y la IP compartida con su panel) ;
+                     contenido de cada carpeta, segunda etapa y victimas = NO VISTO
 
 
 --------------------------------------------------------------------------------
 RESUMEN
 --------------------------------------------------------------------------------
-d0wnloadpdf.lat se registro el 2026-12-21 a las 07:11 UTC en NameSilo con DNS de Cloudflare. En cuestion de horas
-varios proveedores lo marcaron: VirusTotal lo da 5/92 (Google Safe Browsing "Phishing", BitDefender y G-Data
-"Malware", CRDF "Malicious", Lionic "Phishing"; Gridinsoft y SOCRadar "Suspicious") y Cloudflare interpone su
-advertencia "Suspected Phishing" a /files.
+/files de d0wnloadpdf.lat es un directorio abierto de Apache con 333 carpetas y un video. Cada carpeta lleva el nombre de
+un dominio (259 nombres) o de una sonda (73). No es un solo dominio: es el servidor que atiende a decenas de dominios
+de senuelo. Dentro del listado estan judm-pdf.lat y pdf-unico.lat, los dos kits anteriores, y el servidor tambien atiende
+paginas para dominios de Chile (34 nombres: SII, Poder Judicial, PDI, trabajo), de Brasil (129: notas fiscales, bancos,
+Mercado Livre) y de Ecuador (3). Dos subdominios llevan la marca Santander.
 
-VirusTotal liga al dominio dos archivos del 2026-12-21 con nombre en espanol y falsa extension .pdf:
-- Documentos.pdf-M1115P.zip (1,58 KB), 22/64, etiqueta trojan.electryon/drodzp.
-- Documentos.pdf-Z0DU3X.vbs (3,70 KB), 23/61, etiqueta trojan.valyria/druvzi (descargador ofuscado que evade
-  depuracion y duerme). En su sandbox pidio https://d0wnloadpdf.lat/d/abfa2k2g?r=360761F15794 y recibio 403.
+Cuatro dominios del listado se vieron en 72.167.150.114, la IP de remoto.painelst.com (C2 ya publicado de Mispadu):
+gestordocumental.lat y documentacaofiscal.online resuelven directo a ella hoy, y urlscan vio adobepdfronline.lat (17 y
+18-dic) y oficinajudicialvirtual.online (24-nov) servidos desde ella. Eso hace probable que esa IP sea el origen oculto
+tras Cloudflare. La atribucion a Mispadu sigue sin comprobarse: no se ha visto la carga.
 
-La ruta /d/<token>?r=<12 hex> y el 403 a los sandboxes son los mismos que se vieron en pdf-unico.lat (noviembre), y el
-registrador, el DNS y el tamano del ZIP (1,5 a 1,6 KB) coinciden con judm-pdf.lat. Es un parecido fuerte de kit, no
-prueba de un mismo operador. Un usuario de VirusTotal comenta el dominio con las etiquetas Mispadu, RAT y Stealer y lo
-junta con remoto.painelst.com y 72.167.150.114:9000; Intellroom NO pudo comprobar esa relacion.
+El servidor esta activo: las 9 carpetas tocadas entre las 15:15 y las 15:50 del 21-dic (hora del servidor) resuelven
+todas por Cloudflare; la ultima, vizualizacion-doc.lat, es de las 15:50. Al mismo tiempo el operador rota: judm-pdf.lat y
+pdf-unico.lat estan suspendidos (server hold; ultimo cambio el 14-dic), y d0wnloadpdf.lat nacio hoy a las 07:11 UTC.
 
-LO QUE FALTA: el listado de /files NO se vio. El GET a la URL pedida (2026-12-21 18:16:49 UTC) recibio HTTP 403 con la
-advertencia de Cloudflare, que lleva un desafio anti-bot; Intellroom no lo paso ni lo rodeo. Por eso no se puede decir
-que /files sea un OpenDIR, que contiene ni cuantos hosts o archivos lista. Esta es una v1 con lo verificable.
+Cada carpeta sirve una pagina senuelo "Documento disponible" con un boton "Abrir documento" que pasa a "Documento
+listo" (capturas del analista). No se sabe si el boton descarga un archivo, ni que hay dentro de cada carpeta.
 
 
 --------------------------------------------------------------------------------
 POR QUE IMPORTA
 --------------------------------------------------------------------------------
-Es infraestructura de entrega fresca (11 horas al momento de la captura) de un kit que ya se vio dos veces en las
-ultimas semanas. El dominio y los dos hashes sirven para bloqueo rapido; el patron de nombres y de ruta sirve para cazar
-variantes con otro dominio, porque el kit rota dominios y el nombre de cada archivo lleva un sufijo distinto por
-descarga. No hay mencion de Chile ni de un banco en este caso; el nombre "Documentos" esta en espanol.
+Pasa de un dominio suelto a la infraestructura que los produce. Bloquear d0wnloadpdf.lat sirve unas horas: el operador
+ya tiene otros 259 nombres en el mismo servidor y registra mas cada dia. Lo que dura es la IP, el patron del kit y la lista
+de nombres, que permite buscar en historial de DNS y proxy visitas previas. Para Chile aparecen nombres que imitan al SII
+y al Poder Judicial, vectores clasicos de Mispadu. Para Santander aparecen dos subdominios con su marca, de una familia
+brasilena; el pais y el contenido no se verificaron.
 
 
 --------------------------------------------------------------------------------
-LINEA DE TIEMPO (horas UTC)
+LINEA DE TIEMPO (horas UTC salvo donde se indica)
 --------------------------------------------------------------------------------
-2026-12-21 06:13  Certificado comodin de Google Trust Services para d0wnloadpdf.lat (Cert Spotter 19148675404).
-2026-12-21 06:16  Certificado comodin de Let's Encrypt (Cert Spotter 19148627768).
-2026-12-21 07:11  Evento de registro en el registro .lat (RDAP): NameSilo, vence 2027-12-21.
-2026-12-21 08 a 09  VirusTotal analiza el dominio y los dos archivos; un usuario vota y comenta (hora aproximada: a las
-                  18:19 la pagina mostraba "hace 10 horas" y "hace 9 horas").
-2026-12-21 18:16  GET a /files: 403, advertencia "Suspected Phishing" de Cloudflare (Ray ID a6d8e14ecf41cb17-GIG).
-2026-12-21 18:16 a 18:25  DNS, RDAP, Cert Spotter, urlscan, InternetDB y VirusTotal (ver evidencia).
-Nota: los certificados salen unos 55 a 58 minutos ANTES del evento de registro del RDAP, igual que en pdf-unico.lat;
-no se explica.
+2026-06-09 19:19  Fecha del unico archivo del listado (non-chrome.webm, 1,5 MB, hora del servidor). No se abrio.
+2026-11-03 12:04  Registro de judm-pdf.lat (RDAP). 2026-11-13 17:45: registro de pdf-unico.lat.
+2026-11-24 05:18  10 carpetas con la misma hora en el servidor (incluye judm-pdf.lat): creacion o toque en lote.
+2026-11-24 14:48  urlscan ve oficinajudicialvirtual.online en 72.167.150.114.
+2026-11-30 12:13  Carpetas de sonda evil.com, evil.controlled.com y meu-c2.com. De 14:22 a 14:26: al menos 20 carpetas en 5 minutos.
+2026-12-09 23:02  18 carpetas con la misma hora (16 de nombre aleatorio mas 2 de Chile).
+2026-12-11 17:09  Registro de gestordocumental.lat (NameSilo). 2026-12-12 07:31: registro de documentacaofiscal.online.
+2026-12-13         102 carpetas tocadas: sondas de SSRF e inyeccion de host (20 a las 05:56, 11 a las 12:12).
+2026-12-14         Ultimo cambio en el registro de judm-pdf.lat (10:43 UTC) y de pdf-unico.lat (14:25 UTC); ambos con server hold.
+2026-12-16 17:54  Registro de suportechatpj.online (Nicnames); cambio en el registro el 2026-12-21 17:55.
+2026-12-17 20:56  urlscan ve adobepdfronline.lat en 72.167.150.114 (cuatro escaneos hasta el 18-dic 01:25).
+2026-12-21 07:11  Registro de d0wnloadpdf.lat. 15:15 a 15:50 (hora del servidor): 9 carpetas nuevas, todas por Cloudflare.
+2026-12-21 18:16  v1: GET a /files, 403 con advertencia de Cloudflare.
+2026-12-21 18:56  v2: el analista entrega el listado y 3 capturas (hacia las 18:56 UTC). 18:58 a 19:02: DNS, RDAP y urlscan de Intellroom.
+Nota 1: la fecha de cada carpeta es la ultima modificacion de su contenido, no su creacion.
+Nota 2: la zona horaria del servidor no se pudo confirmar. Si fuera la de Chile (UTC-3), la ultima carpeta (15:50) se
+        toco pocos minutos antes de que el analista capturara el listado: es una hipotesis, no un dato.
 
 
 --------------------------------------------------------------------------------
 QUE SE OBSERVO
 --------------------------------------------------------------------------------
-Dominio (RDAP, DNS por 8.8.8.8 a las 18:16 UTC):
-- Registrador NameSilo, LLC (IANA 1479). Estado "add period" y transferencia bloqueada. Sin DNSSEC.
-- NS aaden.ns.cloudflare.com y tiffany.ns.cloudflare.com. A 172.67.168.64 y 104.21.26.87; AAAA 2606:4700:3037::6815:1a57
-  y 2606:4700:3033::ac43:a840. Sin MX ni TXT. El servidor real queda oculto tras Cloudflare.
-- urlscan: 0 resultados para el dominio (busquedas domain, page.domain, task.domain y texto). Buscador web: 0 menciones.
+Listado (captura 09_, texto pegado por el analista en listado_files_pegado_por_analista_21122026.txt):
+- Titulo "Index of /files"; pie "Apache/2.4.58 (Ubuntu) Server at d0wnloadpdf.lat Port 80" (Cloudflare habla HTTP con el
+  origen). Shodan InternetDB ya veia Apache 2.4.58 y OpenSSH 9.6p1 sobre Ubuntu en 72.167.150.114 (puertos 22, 80 y 8445).
+- 334 entradas: 333 carpetas y 1 archivo. Orden alfabetico del servidor. El texto pegado traia un enlace en markdown en
+  www.koliza.com, artefacto del pegado, no del servidor.
+- Hay una carpeta llamada 72.167.150.114 y otra llamada remote (y remote.test): el servidor crea una carpeta por cada
+  Host que recibe, tambien por el de una IP.
+- Desde /files (sin barra final) el enlace relativo de una carpeta lleva a d0wnloadpdf.lat/<carpeta>/ (captura 10_).
 
-VirusTotal, dominio (captura 03_): 5/92; etiquetas new_domain_1m y technology; puntaje de comunidad -58; 2 resoluciones
-(las dos IP de Cloudflare); 1 subdominio (el propio); 1 certificado historico (huella d943c481b21bd3b2f51ba7c031af7913d548ec45);
-2 archivos que se comunican (captura 05_).
-VirusTotal, comunidad (captura 04_): un voto de maliciosidad y un comentario de un mismo usuario, de unas 9 horas antes
-de la captura.
+Clasificacion por nombre (no prueba que cada dominio sea malicioso; ver dominios_en_listado_21122026.csv):
+  categoria                carpetas  resuelven hoy
+  Brasil, notas fiscales        93        49   nfe, notas, tributos, impostos, cobranca, boleto, 25plon34e...
+  Senuelo de documento          65        36   pdf, doc, descarga, visualizar (espanol o neutro)
+  Chile, instituciones          34         6   SII, Poder Judicial, PDI, trabajo (4 de las 6 con IP ajena)
+  Nombre aleatorio (lote)       16         1   mismo minuto, 2026-12-09 23:02
+  Brasil, soporte               15         2   suportechatpj, gerencialsuporte, ativarmodulo...
+  Brasil, bancos                13         2   bradesco, caixa, safra, pagbank, bancodobrasil
+  Brasil, marketplace            8         3   mercadolivre, ml.
+  Sin clasificar                 8         4   edenor.pt, keissgroup.com, cheqie.com, koliza.com...
+  Ecuador                        3         2   satje, factura-ec
+  Factura (ES/PT)                2         0   facturaeletronica.lat y 2026
+  Marca Santander                2         1   santander.suportechatpj.online, santander.ativarmodulo.online
+  Sondas de host                73         -   ver abajo
+  Archivo suelto                 1         -   non-chrome.webm
+  Total 333 carpetas y 1 archivo. De los 259 nombres de dominio: 106 resuelven (95 por Cloudflare), 119 dan NXDOMAIN,
+  31 SERVFAIL y 3 no tienen registro A (DNS por 8.8.8.8 y 8.8.4.4, 2026-12-21 18:58 a 19:01 UTC).
 
-Archivos (VirusTotal, capturas 06_ a 08_):
-- ZIP Documentos.pdf-M1115P.zip, 1,58 KB, SHA-256 f63baad10ab20cc4ae38c6f63b76b7e4b7f4df8299e04e916b010a9151011683,
-  22/64; categorias trojan, downloader, dropper; familias electryon, drodzp, valyria; etiquetas zip, crypto,
-  detect-debug-environment.
-- VBS Documentos.pdf-Z0DU3X.vbs, 3,70 KB, SHA-256 65afd418d25c029ef48f6a00642de40b089d8ef96e8239ce1a8ac541ee01aca7,
-  23/61; categorias trojan, dropper, downloader; familias valyria, druvzi, gen1; etiquetas vba, obfuscated, create-ole,
-  crypto, detect-debug-environment, long-sleeps. Sandboxes CAPE, Jujubox y Zenbox: 2 detecciones (malware y evasion),
-  2 HTTP, 3 DNS, 2 IP. URL contactadas: http y https d0wnloadpdf.lat/d/abfa2k2g?r=360761F15794, las dos con 403
-  (4/93). Dominios contactados: el propio y dos de telemetria de Microsoft. Las otras IP son del rango 150.171.0.0/16
-  (AS8075, Microsoft): ruido del sandbox.
-- Intellroom NO descargo ni abrio ninguno de los dos; solo leyo sus paginas de VirusTotal.
+Sondas de host (73): .test, .invalid, .tld y .example; 169.254.169.254 (metadatos de AWS) y 100.100.100.200 (Alibaba);
+  servicios OAST (interact.sh, oast.pro, oast.online); evil.com, evil.controlled.com y meu-c2.com; nombres con forma de
+  archivo (x.vbs, x.sct, x.zip, x.hta, x.php, x.cgi); iteraciones i10155 a i11461; hexadecimales de 16 caracteres.
+  Son pruebas de SSRF e inyeccion de Host hechas por el operador, un tercero o un escaner contra el kit (30-nov y 13-dic).
+  Que quede una carpeta por cada una confirma que el servidor crea carpetas segun el Host.
 
-Pista de un tercero (remoto.painelst.com y 72.167.150.114):
-- El comentario del usuario de VirusTotal lista d0wnloadpdf.lat, remoto.painelst.com y 72.167.150.114:9000, los tres con
-  las etiquetas Mispadu, RAT y Stealer.
-- Hoy remoto.painelst.com resuelve a 72.167.150.114 (GoDaddy, AS398101, PTR 114.150.167.72.host.secureserver.net).
-  Shodan InternetDB ve en esa IP los puertos 22, 80 y 8445 (Apache 2.4.58 y OpenSSH 9.6p1 sobre Ubuntu); NO ve el 9000.
-- remoto.painelst.com y painelst.com ya estan como C2 verificado (panel "Operador - Login") en el caso
-  Campaign/Phishing/PoderJudicial_Citacion_Mispadu de este repositorio (2026-09-14). El 2026-11-13 remoto.painelst.com
-  resolvia a 72.167.47.112, en el mismo ASN; hoy resuelve a 72.167.150.114. painel.painelst.com resuelve a 45.178.180.233.
-- Que d0wnloadpdf.lat use ese panel NO esta comprobado: Intellroom no tiene un enlace tecnico propio.
+Pagina senuelo (capturas 10_ y 11_): al abrir d0wnloadpdf.lat/<carpeta>/ aparece "Documento disponible - Su documento esta
+  listo. Haga clic en el boton para abrirlo." con un boton "Abrir documento". Tras el clic pasa a "Documento listo - Su
+  archivo se ha preparado correctamente." con "Abrir de nuevo" (enlace #). Chrome la marca como "Peligrosa". El analista
+  no confirma que se descargue un archivo; no se ha analizado ninguno.
 
-Advertencia de Cloudflare (evidencia cloudflare_files_*): HTTP 403, titulo "Suspected Phishing | Cloudflare", texto "This
-website has been reported for potential phishing", con un desafio Turnstile y un boton que continua a /cdn-cgi/phish-bypass.
-Cuerpo original de 5.077 bytes, SHA-256 3e9902504d351b16a2cc967595caf2d3726dd015e2fac24f5227d3d731094cee. La copia del
-repo esta REDACTADA (se tapo la IP del analista y el token de la solicitud); su SHA-256 esta en evidencia.sha256.
+Misma IP que el panel (todo pasivo):
+- gestordocumental.lat: A 72.167.150.114 (DNS directo, NS de Cloudflare); registrado 2026-12-11 17:09 UTC, NameSilo.
+- documentacaofiscal.online: A 72.167.150.114 hoy; el 2026-12-14 urlscan lo vio en 104.21.46.129 (Cloudflare), es decir
+  paso de proxy a IP directa; registrado 2026-12-12 07:31 UTC, Nicnames.
+- adobepdfronline.lat: urlscan, 4 escaneos con IP 72.167.150.114 (2026-12-17 20:56 a 2026-12-18 01:25); hoy NXDOMAIN.
+- oficinajudicialvirtual.online: urlscan, 1 escaneo con IP 72.167.150.114 (2026-11-24 14:48); hoy NXDOMAIN.
+- remoto.painelst.com: 3 escaneos con esa IP (2026-11-30 a 2026-12-03) y hoy resuelve a ella (GoDaddy, AS398101, PTR
+  114.150.167.72.host.secureserver.net). C2 verificado en PoderJudicial_Citacion_Mispadu (2026-09-14).
+- urlscan solo ve en esa IP estos tres dominios (8 escaneos): ningun sitio ajeno a la campana. Sin consulta directa a la IP.
+- Intellroom NO conecto con 72.167.150.114: es una inferencia por DNS, urlscan, el banner Apache y la carpeta homonima.
+
+Dominios que se sabian y siguen en el listado:
+- judm-pdf.lat: registrado 2026-11-03; server hold, ultimo cambio el 2026-12-14 (NXDOMAIN hoy).
+- pdf-unico.lat y doc.pdf-unico.lat: registrado 2026-11-13; server hold, ultimo cambio el 2026-12-14 (NXDOMAIN hoy).
+- d0wnloadpdf.lat: la carpeta lleva fecha 2026-12-21 10:17 (hora del servidor).
+
+Marca Santander (sin contenido visto):
+- santander.suportechatpj.online: resuelve por Cloudflare hoy; carpeta del 2026-12-21 11:16. suportechatpj.online
+  (registrado 2026-12-16, Nicnames) da 0/92 en VirusTotal con ultimo analisis de hace 5 dias. Hermanos en el listado:
+  bradesco. y safra.suportechatpj.online.
+- santander.ativarmodulo.online: carpeta del 2026-12-01; el dominio padre (registrado 2026-11-17) tiene client hold (ultimo
+  cambio 2026-12-02) y no resuelve. Hermanos: bradesco., safrapj. y mercadolivre.ativarmodulo.online.
+- Los nombres de la familia (suporte, ativar, modulo, PJ) son portugueses: apuntan a Santander Brasil, sin verificar.
+
+IP raras: pjud-cl.lat (213.242.81.47), pjudportal.lat (118.207.95.61), portal-unificado-sentencias.lat (17.214.171.7),
+  portalunificado.lat (119.171.115.162) y factura-ec.lat (224.59.1.218, rango multicast) resuelven a direcciones sin
+  relacion con el kit (una de Apple, otra de Level 3): parecen registros A de senuelo. No usarlas como IOC.
+
+Del servidor del VBS (v1, VirusTotal): Documentos.pdf-M1115P.zip (1,58 KB, SHA-256 f63baad1...1683, 22/64) y
+  Documentos.pdf-Z0DU3X.vbs (3,70 KB, SHA-256 65afd418...aca7, 23/61, Valyria / Druvzi) piden
+  hxxps://d0wnloadpdf[.]lat/d/abfa2k2g?r=360761F15794 y reciben 403. Ver v1 (misma carpeta, historial de git).
 
 
 --------------------------------------------------------------------------------
 INDICADORES
 --------------------------------------------------------------------------------
 [BLOQUEAR]
-  d0wnloadpdf[.]lat           Dominio de entrega; registrado el 2026-12-21; 5/92 en VirusTotal y aviso de Cloudflare.
+  d0wnloadpdf[.]lat             Dominio de entrega; registrado el 2026-12-21; 5/92 en VirusTotal y aviso de Cloudflare.
 
 [BLOQUEAR -- hash]
   f63baad10ab20cc4ae38c6f63b76b7e4b7f4df8299e04e916b010a9151011683   ZIP Documentos.pdf-M1115P.zip
   65afd418d25c029ef48f6a00642de40b089d8ef96e8239ce1a8ac541ee01aca7   VBS Documentos.pdf-Z0DU3X.vbs
 
+[BLOQUEAR -- origen probable y mismo servidor]
+  72[.]167[.]150[.]114          IP del panel y de 4 dominios del listado; Apache 2.4.58 en el puerto 80; GoDaddy AS398101.
+  gestordocumental[.]lat        DNS directo a esa IP hoy; carpeta del listado.
+  documentacaofiscal[.]online   DNS directo a esa IP hoy; carpeta del listado.
+
+[BLOQUEAR -- ya publicado en otro caso]
+  remoto[.]painelst[.]com       C2 verificado en PoderJudicial_Citacion_Mispadu; hoy resuelve a la IP anterior.
+
+[DETECTAR -- buscar en historial de DNS y proxy; hoy no resuelven]
+  adobepdfronline[.]lat, oficinajudicialvirtual[.]online, judm-pdf[.]lat, pdf-unico[.]lat
+
 [DETECTAR -- patron del kit]
   hxxps://d0wnloadpdf[.]lat/d/abfa2k2g?r=360761F15794   ejemplo de la ruta /d/<token>?r=<12 hex>
   Documentos.pdf-<6 alfanumericos>.zip y .vbs
-
-[BLOQUEAR -- ya publicado en otro caso]
-  remoto[.]painelst[.]com     C2 verificado en PoderJudicial_Citacion_Mispadu. Que d0wnloadpdf.lat lo use NO esta verificado
-                              (solo un comentario de VirusTotal).
+  Pagina con titulo "Documento disponible", boton "Abrir documento" y estado final "Documento listo"
+  Listado "Index of /files" con carpetas con nombre de dominio, servido por Apache 2.4.58 (Ubuntu)
 
 [VIGILAR -- NO bloquear ciegamente]
-  72[.]167[.]150[.]114        IP actual de remoto.painelst.com (GoDaddy, AS398101). Sin comprobar si es compartida.
+  siiacess[.]lat, serviciosonlinefactura-sii[.]lat   Carpetas del 2026-12-21 15:48 y 15:49; resuelven por Cloudflare; contenido no visto.
+  santander[.]suportechatpj[.]online, suportechatpj[.]online   Marca Santander, dominio de 5 dias; 0/92 en VirusTotal; contenido no visto.
+  Resto de los 259 nombres: ver dominios_en_listado_21122026.csv; por nombre y por DNS, no por contenido.
 
-Formato defanged en iocs.txt.
+[NO ES UN IOC -- no crear reglas sobre esto]
+  172.67.168.64, 104.21.26.87 y las IP de Cloudflare de los demas dominios   Compartidas por millones de sitios.
+  Servidores DNS de Cloudflare; 150.171.0.0/16 y la telemetria de Microsoft del sandbox de VirusTotal.
+  Las 5 IP raras de arriba (213.242.81.47, 118.207.95.61, 17.214.171.7, 119.171.115.162, 224.59.1.218).
+  Nombres de sondas: interact.sh, oast.pro, oast.online, evil.com, 169.254.169.254, 100.100.100.200 y las carpetas .test.
+  koliza.com (registrado en 2017), edenor.pt, notas-eletronicas.net, keissgroup.com, cheqie.com: pueden ser legitimos o
+  comprometidos; aparecer como carpeta no prueba nada. Revisar antes de actuar.
+  Tokens de /d/, sufijos Z0DU3X y M1115P y los nombres de carpeta tipo 3NP9e...: cambian por descarga o por sonda.
 
-
---------------------------------------------------------------------------------
-LO QUE NO ES UN IOC (no crear reglas sobre esto)
---------------------------------------------------------------------------------
-  172.67.168.64 y 104.21.26.87 (y las AAAA)   IP de Cloudflare compartidas por millones de sitios. Bloquearlas tumba a terceros.
-  aaden.ns.cloudflare.com y tiffany.ns.cloudflare.com   Servidores DNS de Cloudflare.
-  150.171.0.0/16 y los dominios de telemetria de Microsoft del sandbox   Ruido de Office; no son del kit.
-  Ray ID a6d8e14ecf41cb17-GIG y el token de la advertencia   Identifican mi solicitud, no al atacante.
-  Los tokens del VBS (abfa2k2g, 360761F15794) y los sufijos Z0DU3X y M1115P   Cambian por descarga: valen como ejemplo del patron.
+Formato defanged en iocs.txt. Revisar los bloqueos el 2027-01-20.
 
 
 --------------------------------------------------------------------------------
 MITRE ATT&CK (solo lo observado o marcado como inferido)
 --------------------------------------------------------------------------------
-  T1583.001  Acquire Infrastructure: Domains     OBSERVADO (registro del 2026-12-21)
-  T1059.005  Visual Basic                        OBSERVADO (tipo de archivo VBS segun VirusTotal)
-  T1027      Obfuscated Files or Information     etiqueta "obfuscated" de VirusTotal
-  T1497      Virtualization/Sandbox Evasion      etiquetas "detect-debug-environment" y "long-sleeps"
-  T1204.002  User Execution: Malicious File      INFERIDO (nombre de archivo senuelo)
-  T1105      Ingress Tool Transfer               INFERIDO (etiqueta "downloader"; la carga no se vio)
+  T1583.001  Acquire Infrastructure: Domains           OBSERVADO (registros del 2026-11 y 2026-12, 259 nombres)
+  T1583.003  Acquire Infrastructure: VPS               INFERIDO (GoDaddy, Ubuntu, Apache; sin contacto directo)
+  T1059.005  Visual Basic                              OBSERVADO (VBS segun VirusTotal)
+  T1036.007  Masquerading: Double File Extension       OBSERVADO (Documentos.pdf-XXXXXX.vbs)
+  T1027      Obfuscated Files or Information           etiqueta "obfuscated" de VirusTotal
+  T1497      Virtualization/Sandbox Evasion            etiquetas "detect-debug-environment" y "long-sleeps"
+  T1204.001  User Execution: Malicious Link            INFERIDO (pagina con boton "Abrir documento")
+  T1204.002  User Execution: Malicious File            INFERIDO (nombre de archivo senuelo)
+  T1105      Ingress Tool Transfer                     INFERIDO (etiqueta "downloader"; la carga no se vio)
 
 
 --------------------------------------------------------------------------------
 ACCIONES
 --------------------------------------------------------------------------------
-- Bloquear d0wnloadpdf.lat en proxy y DNS y los dos hashes en EDR. Cazar en correo y proxy URL con la ruta /d/<token>?r=
-  y adjuntos o descargas llamados Documentos.pdf-<6 caracteres>.zip o .vbs, tambien con otro dominio.
-- Idea de deteccion (hipotesis, validar antes de desplegar): wscript.exe o cscript.exe ejecutando un .vbs recien
-  extraido de un ZIP de Descargas o de un correo.
-- remoto.painelst.com ya se bloquea por el otro caso; vigilar 72.167.150.114 y no bloquearla sin ver si es compartida.
-- Pendiente: que un analista abra /files en un equipo aislado y con VPN, pase la advertencia de Cloudflare por su cuenta y
-  capture el listado; con eso se publica la v2.
+- Bloquear en proxy, DNS y firewall: d0wnloadpdf.lat, gestordocumental.lat, documentacaofiscal.online y 72.167.150.114;
+  los dos hashes en EDR. remoto.painelst.com ya se bloquea por el otro caso.
+- Cazar en historial de DNS y proxy (hoy no resuelven): adobepdfronline.lat, oficinajudicialvirtual.online, judm-pdf.lat
+  y pdf-unico.lat, y la ruta /d/<token>?r= o los nombres Documentos.pdf-<6 caracteres>.zip y .vbs con cualquier dominio.
+- Vigilar, sin bloquear: siiacess.lat, serviciosonlinefactura-sii.lat y los subdominios santander. de suportechatpj.online.
+  Para decidir, abrirlos en un equipo aislado, ver el contenido y mirarlos en VirusTotal y urlscan.
+- Idea de deteccion (hipotesis, validar antes de desplegar): wscript.exe o cscript.exe ejecutando un .vbs recien extraido de un
+  ZIP de Descargas o de un correo.
+- Cada dia pueden aparecer carpetas nuevas: volver a leer /files (en un equipo aislado) y repetir el cruce por IP en urlscan.
 
 
 --------------------------------------------------------------------------------
 LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
 --------------------------------------------------------------------------------
-- El contenido de /files y si es un OpenDIR: bloqueado por la advertencia de Cloudflare, que no se rodeo.
-- La segunda etapa (lo que el .vbs descarga) y la familia final: ningun analisis publico la capturo (403).
-- Si el kit es Mispadu: solo hay un comentario de un usuario de VirusTotal; VirusTotal habla de Valyria y descargadores.
-- Si d0wnloadpdf.lat usa remoto.painelst.com y el puerto 9000 de 72.167.150.114.
-- Como llega el enlace a la victima y si hay victimas en Chile: sin datos.
-- MalwareBazaar y URLhaus: sin clave; no se consultaron.
+- Que hay dentro de cada carpeta: solo se vio la pagina senuelo de una carpeta de sonda (3NP9eCCz3L2SkS9STRMRTJZA1Rz.com).
+- Si el boton "Abrir documento" descarga un archivo, y cual. La segunda etapa del VBS y la familia final.
+- Que 72.167.150.114 sea el origen de d0wnloadpdf.lat: sin contacto directo; las pruebas son indirectas.
+- Si es Mispadu: no se ha visto la carga; solo un comentario de VirusTotal y la IP compartida con su panel.
+- Cuantos de los 259 nombres son senuelos reales: la clasificacion es por nombre y DNS, no por contenido.
+- La zona horaria del servidor y la fecha de creacion de cada carpeta.
+- Si santander.suportechatpj.online imita a Santander Brasil, a Chile o a otro pais, y que muestra.
+- Como llega el enlace a la victima y si hay victimas en Chile. MalwareBazaar y URLhaus: sin clave; no se consultaron.
+- Las 3 capturas y el listado vienen del analista (su navegador); el hash es del archivo local, no de una captura del servidor.
 
-Las ideas de deteccion son hipotesis: validar antes de desplegar. Analisis pasivo; Intellroom no descargo muestras.
+Las ideas de deteccion son hipotesis: validar antes de desplegar. No se ha analizado ninguna muestra; sin conexion directa a la IP.
 Redactado con apoyo de IA.

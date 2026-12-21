@@ -1,3 +1,12 @@
-Hora UTC de cada consulta: GET a /files 2026-12-21 18:16:49 ; RDAP del dominio 18:17 ; DNS, InternetDB, RDAP de la IP y Team Cymru 18:18 ; capturas de VirusTotal 18:19 a 18:25.
-Un solo GET a la URL pedida; Intellroom no pasó la advertencia de Cloudflare ni su desafío anti-bot (Turnstile).
-La captura 04_ lleva tapados el usuario y el avatar del autor del voto y del comentario de VirusTotal.
+Hora UTC de cada consulta (2026-12-21).
+v1: GET a /files 18:16:49 ; RDAP del dominio 18:17 ; DNS, InternetDB, RDAP de la IP y Team Cymru 18:18 ; capturas de VirusTotal 18:19 a 18:25.
+    Un solo GET a la URL pedida; Intellroom no paso la advertencia de Cloudflare ni su desafio anti-bot (Turnstile).
+    La captura 04_ lleva tapados el usuario y el avatar del autor del voto y del comentario de VirusTotal.
+v2: el analista entrego el listado y las capturas 09_, 10_ y 11_ hacia las 18:56 UTC (15:56 hora de Chile). Las capturas son de su
+    navegador (Chrome, marcado "Peligrosa"); el listado, texto pegado. La hora exacta de la captura del listado no se conoce.
+    DNS de los 262 nombres (A, 8.8.8.8) 18:58:39 a 18:58:46 ; RDAP de 7 dominios 18:59:43 a 19:00:30 ;
+    DNS de los 154 sin respuesta (estado, 8.8.4.4) 19:00:56 a 19:01:05 ; urlscan por IP 19:01:05 a 19:01:18 ;
+    VirusTotal de suportechatpj.online hacia las 19:03 (0/92; ultimo analisis de hace 5 dias).
+Alcance: solo DNS, RDAP, urlscan, VirusTotal por navegador y Team Cymru. Salvo la carpeta de sonda de la captura 10_ (la abrio el analista en su navegador), nadie abrio carpetas del listado;
+no se ha analizado ninguna muestra y no hubo conexion directa a 72.167.150.114.
+La clasificacion por categoria es por nombre: no prueba que cada dominio sea malicioso. Zona horaria del servidor: sin confirmar.
