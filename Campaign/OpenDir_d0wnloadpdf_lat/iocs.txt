@@ -1,0 +1,35 @@
+================================================================================
+  IOCs / ACCIONES -- OpenDIR reportado en d0wnloadpdf.lat: entrega de ZIP y VBS estilo Mispadu
+================================================================================
+Defanged: d0wnloadpdf[.]lat = d0wnloadpdf.lat ; hxxps = https
+
+INDICADORES PARA BLOQUEO RAPIDO
+
+[BLOQUEAR]
+d0wnloadpdf[.]lat          # dominio registrado el 2026-12-21 07:11 UTC (NameSilo, Cloudflare); 5/92 en VirusTotal (Google Safe Browsing
+                           # "Phishing") y advertencia "Suspected Phishing" de Cloudflare. El servidor real esta oculto tras Cloudflare.
+
+[BLOQUEAR -- hash]
+f63baad10ab20cc4ae38c6f63b76b7e4b7f4df8299e04e916b010a9151011683   # ZIP Documentos.pdf-M1115P.zip (22/64)
+65afd418d25c029ef48f6a00642de40b089d8ef96e8239ce1a8ac541ee01aca7   # VBS Documentos.pdf-Z0DU3X.vbs (23/61), Valyria / Druvzi
+
+[DETECTAR -- patron del kit (cada descarga cambia el sufijo y el token)]
+hxxps://d0wnloadpdf[.]lat/d/abfa2k2g?r=360761F15794   # ejemplo de /d/<token>?r=<12 hex>; responde 403 a sandboxes
+Documentos.pdf-<6 alfanumericos>.zip                  # ZIP con falsa extension .pdf
+Documentos.pdf-<6 alfanumericos>.vbs                  # VBS ofuscado que descarga una segunda etapa no vista
+wscript.exe o cscript.exe ejecutando un .vbs recien extraido de un ZIP   # idea de deteccion: hipotesis
+
+[BLOQUEAR -- ya publicado en otro caso]
+remoto[.]painelst[.]com    # C2 verificado en Campaign/Phishing/PoderJudicial_Citacion_Mispadu. Que d0wnloadpdf.lat lo use NO esta
+                           # verificado: solo lo dice un comentario de VirusTotal.
+
+[VIGILAR -- NO bloquear ciegamente]
+72[.]167[.]150[.]114       # IP actual de remoto.painelst.com (GoDaddy, AS398101; Shodan ve 22, 80 y 8445). Sin comprobar si es compartida.
+
+[NO ES UN IOC -- no crear reglas sobre esto]
+172.67.168.64, 104.21.26.87 y sus AAAA   # IP de Cloudflare compartidas: no bloquear
+aaden.ns.cloudflare.com, tiffany.ns.cloudflare.com   # DNS de Cloudflare
+150.171.0.0/16 y dominios de telemetria de Microsoft  # ruido del sandbox de VirusTotal
+Los tokens abfa2k2g y 360761F15794 y los sufijos Z0DU3X y M1115P   # cambian por descarga
+
+El contenido del listado /files NO se vio (advertencia de Cloudflare). Las ideas de deteccion son hipotesis: validar antes de desplegar. Sin muestras. Redactado con apoyo de IA.

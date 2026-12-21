@@ -18,6 +18,12 @@ https://github.com/intellroom/IoC#macfinger_clickfix_macos
 
 Ordenadas de la más reciente a la más antigua.
 
+### OpenDir_d0wnloadpdf_lat
+
+**2026-12-21** · **OpenDIR reportado** en `d0wnloadpdf[.]lat/files`, dominio registrado ese mismo día (NameSilo, Cloudflare): VirusTotal lo marca 5/92 (Google Safe Browsing: phishing) y le liga un ZIP y un VBS Valyria / Druvzi con nombre `Documentos.pdf-XXXXXX` (22/64 y 23/61); la ruta `/d/<token>?r=` y el 403 a sandboxes repiten pdf-unico.lat. **El listado no se vio** (advertencia «Suspected Phishing» de Cloudflare): es una v1 con lo verificable. Un usuario de VirusTotal lo vincula con Mispadu y con `remoto[.]painelst[.]com` (no verificado). Sin víctimas conocidas
+
+[Carpeta](Campaign/OpenDir_d0wnloadpdf_lat) · [iocs.txt](Campaign/OpenDir_d0wnloadpdf_lat/iocs.txt)
+
 ### N0n_Extorsion_Visa_JPMorgan
 
 **2026-11-17** · El grupo de extorsión **N0n** listó a **Visa** y **JPMorgan Chase** el 16-11-2026 (ola de 22 organizaciones, 48 horas para negociar). Visa confirma un incidente en **un proveedor externo en Asia Pacífico**, sin datos de tarjeta afectados; JPMorgan atribuye su caída a un error de software. El vector documentado de N0n son los **proveedores**: credenciales de la cuenta AWS de **Qubole** usadas contra roles de sus clientes (Wiz, Sentra, Mandiant; N0n se adjudicó la intrusión). Indicadores: 5 VPS del actor, `ntpsync[.]io` (activo), el sitio en Tor, consultas de CloudTrail, hashes del locker y de `sso_agent.iso` y 55 wallets sin movimientos. El vínculo entre Qubole y el proveedor de Visa no está demostrado. Sin víctimas chilenas conocidas

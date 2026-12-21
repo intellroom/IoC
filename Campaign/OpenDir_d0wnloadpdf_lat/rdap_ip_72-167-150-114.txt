@@ -1,0 +1,5 @@
+RDAP (ARIN) de 72.167.150.114, consultado 2026-12-21 18:18 UTC. Recortado: sin contactos.
+Red : GO-DADDY-COM-LLC (72.167.0.0 a 72.167.255.255)
+Titular de la red: GoDaddy.com, LLC
+Origen de ruta (Team Cymru): AS398101, 72.167.148.0/22, US
+PTR (InternetDB): 114.150.167.72.host.secureserver.net

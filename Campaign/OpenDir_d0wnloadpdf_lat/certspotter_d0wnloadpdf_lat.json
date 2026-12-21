@@ -1,0 +1,42 @@
+[
+	{
+		"id": "19148627768",
+		"tbs_sha256": "886200b3b663a1b2b33887dc5144e2c33a2aa66a08a4622f193f911f91f2ec1e",
+		"cert_sha256": "779efab51865567d330513e9f488055deef1cee7562c60040aab5a81cc213495",
+		"dns_names": [
+			"*.d0wnloadpdf.lat",
+			"d0wnloadpdf.lat"
+		],
+		"pubkey_sha256": "791de45f06d766ef8c2c11c44f05f676559f7cfa64f13f41ea8d655990938a97",
+		"issuer": {
+			"friendly_name": "Let's Encrypt",
+			"pubkey_sha256": "b3fb5d00e994cddf2cc9a4eea9f806bc5727e83cc0e4299bf956f2d524fe5376",
+			"name": "C=US, O=Let's Encrypt, CN=YE2"
+		},
+		"not_before": "2026-12-21T06:16:03Z",
+		"not_after": "2027-03-21T06:16:02Z",
+		"ca": false,
+		"server_auth": true,
+		"revoked": false
+	},
+	{
+		"id": "19148675404",
+		"tbs_sha256": "9158c86e1ee0f3613f78da13d5f2406b76dfe1255a6768ab2483c38c9a75e954",
+		"cert_sha256": "c89ef1ae36e5e69cd0c09b9510d8080e52a99286e1605ac9152bacf1ef9e29e1",
+		"dns_names": [
+			"*.d0wnloadpdf.lat",
+			"d0wnloadpdf.lat"
+		],
+		"pubkey_sha256": "d4b944855eb1ff72ed058aaed9710298645445bdf4a8858e6d98550849e0ce7c",
+		"issuer": {
+			"friendly_name": "Google Trust Services",
+			"pubkey_sha256": "2c02eec7b5a9900458db537b10f3d9aa28ecf4fd81a3e450f7b8693c00c87272",
+			"name": "C=US, O=Google Trust Services, CN=WE6"
+		},
+		"not_before": "2026-12-21T06:13:34Z",
+		"not_after": "2027-02-19T05:12:28Z",
+		"ca": false,
+		"server_auth": true,
+		"revoked": false
+	}
+]

@@ -1,0 +1,175 @@
+================================================================================
+  OPENDIR REPORTADO EN d0wnloadpdf.lat (/files) : DOMINIO DE ENTREGA DE ZIP Y VBS ESTILO MISPADU
+  Dominio registrado el 2026-12-21 07:11 UTC (NameSilo, DNS de Cloudflare)
+================================================================================
+Fecha del hallazgo : 2026-12-21
+Origen             : la URL d0wnloadpdf.lat/files le llego al analista de Intellroom como un OpenDIR; la fuente
+                     original no se conoce. Que /files sea un OpenDIR NO esta verificado (ver abajo).
+Contrastado por    : Intellroom, 2026-12-21 18:16 a 18:25 UTC (solo fuentes pasivas y un GET a la URL pedida)
+Version            : v1 (2026-12-21). El contenido del listado queda pendiente.
+TLP:CLEAR
+Confianza          : dominio nuevo, malicioso segun 5 motores y aviso de Cloudflare = ALTA ;
+                     los dos archivos que lo contactan (VirusTotal) = ALTA ;
+                     parecido de kit con judm-pdf.lat y pdf-unico.lat = MEDIA ;
+                     atribucion a Mispadu y relacion con remoto.painelst.com = BAJA (un comentario de VirusTotal) ;
+                     contenido de /files = NO VISTO ; segunda etapa = DESCONOCIDA ; victimas = NINGUNA CONOCIDA
+
+
+--------------------------------------------------------------------------------
+RESUMEN
+--------------------------------------------------------------------------------
+d0wnloadpdf.lat se registro el 2026-12-21 a las 07:11 UTC en NameSilo con DNS de Cloudflare. En cuestion de horas
+varios proveedores lo marcaron: VirusTotal lo da 5/92 (Google Safe Browsing "Phishing", BitDefender y G-Data
+"Malware", CRDF "Malicious", Lionic "Phishing"; Gridinsoft y SOCRadar "Suspicious") y Cloudflare interpone su
+advertencia "Suspected Phishing" a /files.
+
+VirusTotal liga al dominio dos archivos del 2026-12-21 con nombre en espanol y falsa extension .pdf:
+- Documentos.pdf-M1115P.zip (1,58 KB), 22/64, etiqueta trojan.electryon/drodzp.
+- Documentos.pdf-Z0DU3X.vbs (3,70 KB), 23/61, etiqueta trojan.valyria/druvzi (descargador ofuscado que evade
+  depuracion y duerme). En su sandbox pidio https://d0wnloadpdf.lat/d/abfa2k2g?r=360761F15794 y recibio 403.
+
+La ruta /d/<token>?r=<12 hex> y el 403 a los sandboxes son los mismos que se vieron en pdf-unico.lat (noviembre), y el
+registrador, el DNS y el tamano del ZIP (1,5 a 1,6 KB) coinciden con judm-pdf.lat. Es un parecido fuerte de kit, no
+prueba de un mismo operador. Un usuario de VirusTotal comenta el dominio con las etiquetas Mispadu, RAT y Stealer y lo
+junta con remoto.painelst.com y 72.167.150.114:9000; Intellroom NO pudo comprobar esa relacion.
+
+LO QUE FALTA: el listado de /files NO se vio. El GET a la URL pedida (2026-12-21 18:16:49 UTC) recibio HTTP 403 con la
+advertencia de Cloudflare, que lleva un desafio anti-bot; Intellroom no lo paso ni lo rodeo. Por eso no se puede decir
+que /files sea un OpenDIR, que contiene ni cuantos hosts o archivos lista. Esta es una v1 con lo verificable.
+
+
+--------------------------------------------------------------------------------
+POR QUE IMPORTA
+--------------------------------------------------------------------------------
+Es infraestructura de entrega fresca (11 horas al momento de la captura) de un kit que ya se vio dos veces en las
+ultimas semanas. El dominio y los dos hashes sirven para bloqueo rapido; el patron de nombres y de ruta sirve para cazar
+variantes con otro dominio, porque el kit rota dominios y el nombre de cada archivo lleva un sufijo distinto por
+descarga. No hay mencion de Chile ni de un banco en este caso; el nombre "Documentos" esta en espanol.
+
+
+--------------------------------------------------------------------------------
+LINEA DE TIEMPO (horas UTC)
+--------------------------------------------------------------------------------
+2026-12-21 06:13  Certificado comodin de Google Trust Services para d0wnloadpdf.lat (Cert Spotter 19148675404).
+2026-12-21 06:16  Certificado comodin de Let's Encrypt (Cert Spotter 19148627768).
+2026-12-21 07:11  Evento de registro en el registro .lat (RDAP): NameSilo, vence 2027-12-21.
+2026-12-21 08 a 09  VirusTotal analiza el dominio y los dos archivos; un usuario vota y comenta (hora aproximada: a las
+                  18:19 la pagina mostraba "hace 10 horas" y "hace 9 horas").
+2026-12-21 18:16  GET a /files: 403, advertencia "Suspected Phishing" de Cloudflare (Ray ID a6d8e14ecf41cb17-GIG).
+2026-12-21 18:16 a 18:25  DNS, RDAP, Cert Spotter, urlscan, InternetDB y VirusTotal (ver evidencia).
+Nota: los certificados salen unos 55 a 58 minutos ANTES del evento de registro del RDAP, igual que en pdf-unico.lat;
+no se explica.
+
+
+--------------------------------------------------------------------------------
+QUE SE OBSERVO
+--------------------------------------------------------------------------------
+Dominio (RDAP, DNS por 8.8.8.8 a las 18:16 UTC):
+- Registrador NameSilo, LLC (IANA 1479). Estado "add period" y transferencia bloqueada. Sin DNSSEC.
+- NS aaden.ns.cloudflare.com y tiffany.ns.cloudflare.com. A 172.67.168.64 y 104.21.26.87; AAAA 2606:4700:3037::6815:1a57
+  y 2606:4700:3033::ac43:a840. Sin MX ni TXT. El servidor real queda oculto tras Cloudflare.
+- urlscan: 0 resultados para el dominio (busquedas domain, page.domain, task.domain y texto). Buscador web: 0 menciones.
+
+VirusTotal, dominio (captura 03_): 5/92; etiquetas new_domain_1m y technology; puntaje de comunidad -58; 2 resoluciones
+(las dos IP de Cloudflare); 1 subdominio (el propio); 1 certificado historico (huella d943c481b21bd3b2f51ba7c031af7913d548ec45);
+2 archivos que se comunican (captura 05_).
+VirusTotal, comunidad (captura 04_): un voto de maliciosidad y un comentario de un mismo usuario, de unas 9 horas antes
+de la captura.
+
+Archivos (VirusTotal, capturas 06_ a 08_):
+- ZIP Documentos.pdf-M1115P.zip, 1,58 KB, SHA-256 f63baad10ab20cc4ae38c6f63b76b7e4b7f4df8299e04e916b010a9151011683,
+  22/64; categorias trojan, downloader, dropper; familias electryon, drodzp, valyria; etiquetas zip, crypto,
+  detect-debug-environment.
+- VBS Documentos.pdf-Z0DU3X.vbs, 3,70 KB, SHA-256 65afd418d25c029ef48f6a00642de40b089d8ef96e8239ce1a8ac541ee01aca7,
+  23/61; categorias trojan, dropper, downloader; familias valyria, druvzi, gen1; etiquetas vba, obfuscated, create-ole,
+  crypto, detect-debug-environment, long-sleeps. Sandboxes CAPE, Jujubox y Zenbox: 2 detecciones (malware y evasion),
+  2 HTTP, 3 DNS, 2 IP. URL contactadas: http y https d0wnloadpdf.lat/d/abfa2k2g?r=360761F15794, las dos con 403
+  (4/93). Dominios contactados: el propio y dos de telemetria de Microsoft. Las otras IP son del rango 150.171.0.0/16
+  (AS8075, Microsoft): ruido del sandbox.
+- Intellroom NO descargo ni abrio ninguno de los dos; solo leyo sus paginas de VirusTotal.
+
+Pista de un tercero (remoto.painelst.com y 72.167.150.114):
+- El comentario del usuario de VirusTotal lista d0wnloadpdf.lat, remoto.painelst.com y 72.167.150.114:9000, los tres con
+  las etiquetas Mispadu, RAT y Stealer.
+- Hoy remoto.painelst.com resuelve a 72.167.150.114 (GoDaddy, AS398101, PTR 114.150.167.72.host.secureserver.net).
+  Shodan InternetDB ve en esa IP los puertos 22, 80 y 8445 (Apache 2.4.58 y OpenSSH 9.6p1 sobre Ubuntu); NO ve el 9000.
+- remoto.painelst.com y painelst.com ya estan como C2 verificado (panel "Operador - Login") en el caso
+  Campaign/Phishing/PoderJudicial_Citacion_Mispadu de este repositorio (2026-09-14). El 2026-11-13 remoto.painelst.com
+  resolvia a 72.167.47.112, en el mismo ASN; hoy resuelve a 72.167.150.114. painel.painelst.com resuelve a 45.178.180.233.
+- Que d0wnloadpdf.lat use ese panel NO esta comprobado: Intellroom no tiene un enlace tecnico propio.
+
+Advertencia de Cloudflare (evidencia cloudflare_files_*): HTTP 403, titulo "Suspected Phishing | Cloudflare", texto "This
+website has been reported for potential phishing", con un desafio Turnstile y un boton que continua a /cdn-cgi/phish-bypass.
+Cuerpo original de 5.077 bytes, SHA-256 3e9902504d351b16a2cc967595caf2d3726dd015e2fac24f5227d3d731094cee. La copia del
+repo esta REDACTADA (se tapo la IP del analista y el token de la solicitud); su SHA-256 esta en evidencia.sha256.
+
+
+--------------------------------------------------------------------------------
+INDICADORES
+--------------------------------------------------------------------------------
+[BLOQUEAR]
+  d0wnloadpdf[.]lat           Dominio de entrega; registrado el 2026-12-21; 5/92 en VirusTotal y aviso de Cloudflare.
+
+[BLOQUEAR -- hash]
+  f63baad10ab20cc4ae38c6f63b76b7e4b7f4df8299e04e916b010a9151011683   ZIP Documentos.pdf-M1115P.zip
+  65afd418d25c029ef48f6a00642de40b089d8ef96e8239ce1a8ac541ee01aca7   VBS Documentos.pdf-Z0DU3X.vbs
+
+[DETECTAR -- patron del kit]
+  hxxps://d0wnloadpdf[.]lat/d/abfa2k2g?r=360761F15794   ejemplo de la ruta /d/<token>?r=<12 hex>
+  Documentos.pdf-<6 alfanumericos>.zip y .vbs
+
+[BLOQUEAR -- ya publicado en otro caso]
+  remoto[.]painelst[.]com     C2 verificado en PoderJudicial_Citacion_Mispadu. Que d0wnloadpdf.lat lo use NO esta verificado
+                              (solo un comentario de VirusTotal).
+
+[VIGILAR -- NO bloquear ciegamente]
+  72[.]167[.]150[.]114        IP actual de remoto.painelst.com (GoDaddy, AS398101). Sin comprobar si es compartida.
+
+Formato defanged en iocs.txt.
+
+
+--------------------------------------------------------------------------------
+LO QUE NO ES UN IOC (no crear reglas sobre esto)
+--------------------------------------------------------------------------------
+  172.67.168.64 y 104.21.26.87 (y las AAAA)   IP de Cloudflare compartidas por millones de sitios. Bloquearlas tumba a terceros.
+  aaden.ns.cloudflare.com y tiffany.ns.cloudflare.com   Servidores DNS de Cloudflare.
+  150.171.0.0/16 y los dominios de telemetria de Microsoft del sandbox   Ruido de Office; no son del kit.
+  Ray ID a6d8e14ecf41cb17-GIG y el token de la advertencia   Identifican mi solicitud, no al atacante.
+  Los tokens del VBS (abfa2k2g, 360761F15794) y los sufijos Z0DU3X y M1115P   Cambian por descarga: valen como ejemplo del patron.
+
+
+--------------------------------------------------------------------------------
+MITRE ATT&CK (solo lo observado o marcado como inferido)
+--------------------------------------------------------------------------------
+  T1583.001  Acquire Infrastructure: Domains     OBSERVADO (registro del 2026-12-21)
+  T1059.005  Visual Basic                        OBSERVADO (tipo de archivo VBS segun VirusTotal)
+  T1027      Obfuscated Files or Information     etiqueta "obfuscated" de VirusTotal
+  T1497      Virtualization/Sandbox Evasion      etiquetas "detect-debug-environment" y "long-sleeps"
+  T1204.002  User Execution: Malicious File      INFERIDO (nombre de archivo senuelo)
+  T1105      Ingress Tool Transfer               INFERIDO (etiqueta "downloader"; la carga no se vio)
+
+
+--------------------------------------------------------------------------------
+ACCIONES
+--------------------------------------------------------------------------------
+- Bloquear d0wnloadpdf.lat en proxy y DNS y los dos hashes en EDR. Cazar en correo y proxy URL con la ruta /d/<token>?r=
+  y adjuntos o descargas llamados Documentos.pdf-<6 caracteres>.zip o .vbs, tambien con otro dominio.
+- Idea de deteccion (hipotesis, validar antes de desplegar): wscript.exe o cscript.exe ejecutando un .vbs recien
+  extraido de un ZIP de Descargas o de un correo.
+- remoto.painelst.com ya se bloquea por el otro caso; vigilar 72.167.150.114 y no bloquearla sin ver si es compartida.
+- Pendiente: que un analista abra /files en un equipo aislado y con VPN, pase la advertencia de Cloudflare por su cuenta y
+  capture el listado; con eso se publica la v2.
+
+
+--------------------------------------------------------------------------------
+LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
+--------------------------------------------------------------------------------
+- El contenido de /files y si es un OpenDIR: bloqueado por la advertencia de Cloudflare, que no se rodeo.
+- La segunda etapa (lo que el .vbs descarga) y la familia final: ningun analisis publico la capturo (403).
+- Si el kit es Mispadu: solo hay un comentario de un usuario de VirusTotal; VirusTotal habla de Valyria y descargadores.
+- Si d0wnloadpdf.lat usa remoto.painelst.com y el puerto 9000 de 72.167.150.114.
+- Como llega el enlace a la victima y si hay victimas en Chile: sin datos.
+- MalwareBazaar y URLhaus: sin clave; no se consultaron.
+
+Las ideas de deteccion son hipotesis: validar antes de desplegar. Analisis pasivo; Intellroom no descargo muestras.
+Redactado con apoyo de IA.
