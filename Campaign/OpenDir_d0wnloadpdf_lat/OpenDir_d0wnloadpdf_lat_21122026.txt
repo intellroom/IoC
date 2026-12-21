@@ -46,9 +46,21 @@ d94a36e3b209b90e4a00f09df26f9233ebe5936c1d875a8dcf21a1ba480e64f9, en pagina_senu
 - El clic en "Abrir documento" no enlaza a un archivo: llama a iniciar(), que muestra una barra de progreso falsa
   ("Verificando firma digital...", "Validando certificado...", "Descomprimiendo archivo...", "Documento listo.") y hace un POST
   a /gerar/gerar.php (GERAR_URL). Espera un JSON con el campo url y navega a ella con window.location.href.
-- "Abrir de nuevo" repite esa navegacion con la ultima url. Que url devuelve el servidor no se sabe: no se hizo el POST.
-- El analista informa que el boton intento abrir LibreOffice en su equipo (sin captura). Coincide con que la url sea un
-  esquema de URL de aplicacion (por ejemplo vnd.libreoffice.command:) y no un archivo: es una hipotesis, no un dato.
+- "Abrir de nuevo" repite esa navegacion con la ultima url.
+- Respuesta del servidor: el analista autorizo un POST a /gerar/gerar.php, hecho desde el panel integrado el 2026-12-21 19:26:35 UTC con su
+  sesion; HTTP 200, application/json, servidor cloudflare, 199 bytes, SHA-256
+  99da2837c0fee788d357b16656769a3c9d7b621da62de26a8d9d26ca18abe654 (respuesta_gerar_php_21122026.json). Solo se leyo el JSON.
+  La url es: search-ms[:]query=*.zip&crumb=location:\\d0wnloadpdf[.]lat@SSL\files\d0wnloadpdf[.]lat\1782c16d711a7dc1&crumb=location:::{2227A280-3AEA-1069-A2DE-08002B30309D}&displayname=Downloads
+  (la parte final de la ruta, 1782c16d711a7dc1, son 16 hex y es propia de esa solicitud).
+- Que es: search-ms es el esquema de Windows Search. Abre el Explorador de Windows con una busqueda de *.zip en una ubicacion remota,
+  \\d0wnloadpdf[.]lat@SSL\files\d0wnloadpdf[.]lat\<16 hex>, que Windows trata como un recurso WebDAV por HTTPS (443); displayname=Downloads
+  rotula la ventana "Downloads". Es una tecnica conocida para que la victima vea los ZIP como si fueran sus descargas y abra uno
+  (hipotesis: no se vio la ventana). Solo funciona en Windows: en un Mac no hay Explorador, y por eso el sistema del analista ofrecio
+  abrir otra aplicacion (LibreOffice, segun el analista, sin captura).
+- Consecuencias: /files es la raiz del recurso WebDAV, y la ruta /files/<dominio>/ coincide con las carpetas del listado (una por Host).
+  Cada solicitud devuelve una subcarpeta de 16 hex, lo que explica que cada ZIP lleve un sufijo distinto (Documentos.pdf-M1115P.zip):
+  inferencia, sin ver la carpeta. Es probable que el POST del analista haya hecho que el servidor creara la suya.
+- No se abrio la url, no se listo la carpeta WebDAV ni se descargo el ZIP.
 - Autoria: los nombres (gerar, iniciar, avancar, finalizar, etapas), los mensajes de error (resposta invalida, Falha ao
   gerar) y los comentarios HTML (introducao, carregando, pronto, Abrir novamente) estan en portugues; la interfaz, en espanol.
   Apunta a un desarrollador de habla portuguesa (consistente con Brasil), sin identificarlo.
@@ -83,6 +95,8 @@ LINEA DE TIEMPO (horas UTC salvo donde se indica)
 2026-12-21 07:11  Registro de d0wnloadpdf.lat. 15:15 a 15:50 (hora del servidor): 9 carpetas nuevas, todas por Cloudflare.
 2026-12-21 18:16  v1: GET a /files, 403 con advertencia de Cloudflare.
 2026-12-21 18:56  v2: el analista entrega el listado y 3 capturas (hacia las 18:56 UTC). 18:58 a 19:02: DNS, RDAP y urlscan de Intellroom.
+2026-12-21 19:20  Se lee el codigo de la pagina raiz en el panel integrado (sin pulsar el boton).
+2026-12-21 19:26  POST a /gerar/gerar.php con autorizacion del analista: el servidor responde un enlace search-ms hacia un WebDAV (HTTPS) del propio dominio.
 Nota 1: la fecha de cada carpeta es la ultima modificacion de su contenido, no su creacion.
 Nota 2: la zona horaria del servidor no se pudo confirmar. Si fuera la de Chile (UTC-3), la ultima carpeta (15:50) se
         toco pocos minutos antes de que el analista capturara el listado: es una hipotesis, no un dato.
@@ -215,9 +229,10 @@ MITRE ATT&CK (solo lo observado o marcado como inferido)
   T1036.007  Masquerading: Double File Extension       OBSERVADO (Documentos.pdf-XXXXXX.vbs)
   T1027      Obfuscated Files or Information           etiqueta "obfuscated" de VirusTotal
   T1497      Virtualization/Sandbox Evasion            etiquetas "detect-debug-environment" y "long-sleeps"
-  T1204.001  User Execution: Malicious Link            OBSERVADO el senuelo y su codigo (POST a /gerar/gerar.php y navegacion); la entrega no se vio
+  T1204.001  User Execution: Malicious Link            OBSERVADO (senuelo, codigo y enlace search-ms devuelto por /gerar/gerar.php)
+  T1036.005  Masquerading: Match Legitimate Resource Name or Location   OBSERVADO (displayname=Downloads en el enlace search-ms)
   T1204.002  User Execution: Malicious File            INFERIDO (nombre de archivo senuelo)
-  T1105      Ingress Tool Transfer                     INFERIDO (etiqueta "downloader"; la carga no se vio)
+  T1105      Ingress Tool Transfer                     OBSERVADO el mecanismo (WebDAV remoto con busqueda de *.zip); la carga no se vio
 
 
 --------------------------------------------------------------------------------
@@ -233,6 +248,9 @@ ACCIONES
   ZIP de Descargas o de un correo.
 - Cazar en proxy y logs web el POST a /gerar/gerar.php desde una pagina "Documento disponible", y los textos "Verificando firma digital..."
   y "Preparando su documento" (hipotesis: validar antes de desplegar).
+- En Windows: buscar explorer.exe lanzado con una consulta search-ms que contenga crumb=location:\\<host>@SSL (recurso WebDAV por HTTPS hacia
+  internet), y trafico WebDAV (PROPFIND, servicio WebClient) hacia los dominios del caso. Valorar impedir que los navegadores abran search-ms
+  o bloquear WebDAV saliente (hipotesis: validar el impacto antes de desplegar).
 - Cada dia pueden aparecer carpetas nuevas: volver a leer /files (en un equipo aislado) y repetir el cruce por IP en urlscan.
 
 
@@ -240,9 +258,9 @@ ACCIONES
 LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
 --------------------------------------------------------------------------------
 - Que hay dentro de cada carpeta: solo se vio la pagina senuelo de una carpeta de sonda (3NP9eCCz3L2SkS9STRMRTJZA1Rz.com).
-- Que url devuelve /gerar/gerar.php y por que el boton intento abrir LibreOffice en lugar de descargar un archivo (hipotesis: un esquema
-  de URL de aplicacion; la respuesta puede depender del navegador, el sistema o el pais). No se hizo ningun POST. La segunda etapa del
-  VBS y la familia final.
+- Que hay dentro de la carpeta WebDAV /files/d0wnloadpdf.lat/<16 hex>: el nombre y el contenido del ZIP. No se abrio la url, no se listo la
+  carpeta ni se descargo nada. Tampoco se sabe si la respuesta cambia segun el navegador, el sistema o el pais (el POST se hizo desde un Mac).
+  La segunda etapa del VBS y la familia final.
 - Que 72.167.150.114 sea el origen de d0wnloadpdf.lat: sin contacto directo; las pruebas son indirectas.
 - Si es Mispadu: no se ha visto la carga; solo un comentario de VirusTotal y la IP compartida con su panel.
 - Cuantos de los 259 nombres son senuelos reales: la clasificacion es por nombre y DNS, no por contenido.
@@ -251,5 +269,5 @@ LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
 - Como llega el enlace a la victima y si hay victimas en Chile. MalwareBazaar y URLhaus: sin clave; no se consultaron.
 - Las 3 capturas y el listado vienen del analista (su navegador); el hash es del archivo local, no de una captura del servidor.
 
-Las ideas de deteccion son hipotesis: validar antes de desplegar. No se ha analizado ninguna muestra; sin conexion directa a la IP.
+Las ideas de deteccion son hipotesis: validar antes de desplegar. No se ha analizado ninguna muestra y no hubo conexion directa a la IP; el unico contacto activo fue el POST a /gerar/gerar.php, hecho desde el navegador del analista con su autorizacion.
 Redactado con apoyo de IA.
