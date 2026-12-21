@@ -38,7 +38,7 @@ todas por Cloudflare; la ultima, vizualizacion-doc.lat, es de las 15:50. Al mism
 pdf-unico.lat estan suspendidos (server hold; ultimo cambio el 14-dic), y d0wnloadpdf.lat nacio hoy a las 07:11 UTC.
 
 Cada carpeta sirve una pagina senuelo "Documento disponible" con un boton "Abrir documento" que pasa a "Documento
-listo" (capturas del analista). No se sabe si el boton descarga un archivo, ni que hay dentro de cada carpeta.
+listo" (capturas del analista). El analista informa que el boton no descargo ningun archivo en su navegador y que el enlace "Abrir de nuevo" apunta a #. Un filtro por pais o navegador es una hipotesis. No se sabe que hay dentro de cada carpeta.
 
 
 --------------------------------------------------------------------------------
@@ -223,7 +223,7 @@ ACCIONES
 LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
 --------------------------------------------------------------------------------
 - Que hay dentro de cada carpeta: solo se vio la pagina senuelo de una carpeta de sonda (3NP9eCCz3L2SkS9STRMRTJZA1Rz.com).
-- Si el boton "Abrir documento" descarga un archivo, y cual. La segunda etapa del VBS y la familia final.
+- Por que el boton "Abrir documento" no descargo nada en el navegador del analista (hipotesis: filtro por pais o navegador, o un paso previo). La segunda etapa del VBS y la familia final.
 - Que 72.167.150.114 sea el origen de d0wnloadpdf.lat: sin contacto directo; las pruebas son indirectas.
 - Si es Mispadu: no se ha visto la carga; solo un comentario de VirusTotal y la IP compartida con su panel.
 - Cuantos de los 259 nombres son senuelos reales: la clasificacion es por nombre y DNS, no por contenido.
