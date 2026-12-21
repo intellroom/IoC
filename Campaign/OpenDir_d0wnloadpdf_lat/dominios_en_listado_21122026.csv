@@ -23,7 +23,7 @@ a-b.test,2026-12-13 05:56,prueba-de-host,no-consultado,,,nombre de sonda o de it
 a.b.test,2026-12-13 05:56,prueba-de-host,no-consultado,,,nombre de sonda o de iteracion de prueba
 a.docnotas.com.,2026-12-13 01:15,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 a.docnotas.com,2026-12-13 09:24,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-a.notaslog.online,2026-12-19 08:30,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+a.notaslog.online,2026-12-19 08:30,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 a.tributos.store,2026-12-04 03:45,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 a34wre56780gbdr.lat,2026-12-21 06:03,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 ab.test,2026-12-13 05:56,prueba-de-host,no-consultado,,,nombre de sonda o de iteracion de prueba
@@ -31,10 +31,10 @@ acesscont.biz.ua,2026-12-13 06:32,brasil-fiscal,resuelve-cloudflare,,,"familia n
 acesscont.xyz,2026-12-17 23:36,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 adipdfonline.lat,2026-12-21 15:43,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 adobepdf-online.lat,2026-11-30 14:22,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
-adobepdfronline.lat,2026-12-17 17:27,senuelo-documento,NXDOMAIN,,si-urlscan,"pdf, documento, descarga (espanol o neutro)"
+adobepdfronline.lat,2026-12-17 17:27,senuelo-documento,NXDOMAIN,,si-urlscan+vt-dns-pasivo,"pdf, documento, descarga (espanol o neutro)"
 alibaba.oast.pro,2026-12-13 02:14,prueba-de-host,no-consultado,,,nombre de sonda o de iteracion de prueba
 all-pdf.lat,2026-12-11 08:35,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
-archivepdfs.lat,2026-12-10 12:42,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
+archivepdfs.lat,2026-12-10 12:42,senuelo-documento,NXDOMAIN,,vt-dns-pasivo,"pdf, documento, descarga (espanol o neutro)"
 ativararcoletas.com,2026-12-13 01:18,brasil-suporte,NXDOMAIN,,,familia ativar/suporte/modulo (portugues)
 ativarbeneficios.online,2026-12-13 13:30,brasil-suporte,NXDOMAIN,,,familia ativar/suporte/modulo (portugues)
 ativarcoletas.com,2026-12-13 00:32,brasil-suporte,NXDOMAIN,,,familia ativar/suporte/modulo (portugues)
@@ -94,20 +94,20 @@ doc.pdf-unico.lat,2026-12-10 13:57,senuelo-documento,NXDOMAIN,,,"pdf, documento,
 docfiscal.online,2026-12-16 11:58,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 docnotas.com,2026-12-13 06:32,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 docpdfs.lat,2026-12-16 12:58,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
-documentacaofiscal.online,2026-12-18 23:22,brasil-fiscal,resuelve-ip-propia,72.167.150.114,si-dns,"familia nota fiscal, cobranca, boleto (portugues)"
+documentacaofiscal.online,2026-12-18 23:22,brasil-fiscal,resuelve-ip-propia,72.167.150.114,si-dns+vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 documento.pagamentoonline.lat,2026-11-30 14:23,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 docusigdocspdf.com,2026-12-15 11:46,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 dokument.einziges-pdf.lat,2026-11-30 14:23,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 draizoro.com.br,2026-12-09 23:02,nombre-aleatorio-lote,NXDOMAIN,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas
 edenor.pt,2026-12-13 06:33,sin-clasificar,NXDOMAIN,,,
 einziges-pdf.lat,2026-11-30 14:23,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
-emissaofiscal.net,2026-12-13 13:30,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+emissaofiscal.net,2026-12-13 13:30,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 entregas.superentregasexpress.shop,2026-12-19 23:36,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 evil.com,2026-11-30 12:13,prueba-de-host,no-consultado,,,nombre de sonda o de iteracion de prueba
 evil.controlled.com,2026-11-30 12:14,prueba-de-host,no-consultado,,,nombre de sonda o de iteracion de prueba
 factura-descar.pagamentoonline.lat,2026-11-30 14:24,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 factura-descarga.pagamentoonline.lat,2026-11-30 14:24,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
-factura-ec.lat,2026-12-05 01:57,ecuador,resuelve-otra-ip,224.59.1.218,,nombre apunta a Ecuador; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC
+factura-ec.lat,2026-12-05 01:57,ecuador,resuelve-otra-ip,224.59.1.218,vt-dns-pasivo,nombre apunta a Ecuador; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC
 factura.cobrancaonline.lat,2026-11-30 14:24,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 factura01.25plon34eglobalfacturaswspl.shop,2026-12-20 00:28,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 facturacion-administracion.cobrancaonline.lat,2026-11-30 14:24,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
@@ -116,14 +116,14 @@ facturaeletronica-sii-cl.lat,2026-12-10 13:15,chile-institucional,NXDOMAIN,,,"no
 facturaeletronica.lat,2026-12-16 20:05,factura-es-pt,NXDOMAIN,,,factura electronica con grafia portuguesa; sin pais claro
 facturaeletronica2026.lat,2026-12-18 12:11,factura-es-pt,NXDOMAIN,,,factura electronica con grafia portuguesa; sin pais claro
 faturamentorealizado.lat,2026-12-08 17:11,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
-fiscais.online,2026-12-15 10:33,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+fiscais.online,2026-12-15 10:33,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 fiscal.distribuidoracentralnfe.online,2026-12-21 11:46,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 fiscalizacao.lat,2026-12-12 15:49,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-fiscalnotas.site,2026-12-19 08:32,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+fiscalnotas.site,2026-12-19 08:32,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 flagba.com,2026-12-09 23:02,nombre-aleatorio-lote,NXDOMAIN,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas
 fr.pdfdocumentacion.lat,2026-12-14 13:28,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 gerencialsuporte.online,2026-12-16 14:48,brasil-suporte,NXDOMAIN,,,familia ativar/suporte/modulo (portugues)
-gestordocumental.lat,2026-12-19 06:05,senuelo-documento,resuelve-ip-propia,72.167.150.114,si-dns,"pdf, documento, descarga (espanol o neutro)"
+gestordocumental.lat,2026-12-19 06:05,senuelo-documento,resuelve-ip-propia,72.167.150.114,si-dns+vt-dns-pasivo,"pdf, documento, descarga (espanol o neutro)"
 gr.pdfdocumentacion.lat,2026-12-17 14:21,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 hbls.ativarbeneficios.online,2026-11-30 14:25,brasil-suporte,NXDOMAIN,,,familia ativar/suporte/modulo (portugues)
 hbls.recebimentodoc.online,2026-11-30 14:25,brasil-suporte,NXDOMAIN,,,familia ativar/suporte/modulo (portugues)
@@ -157,12 +157,12 @@ i11461j,2026-12-13 12:12,prueba-de-host,no-consultado,,,nombre de sonda o de ite
 icm.debitos.xyz.br,2026-12-12 22:47,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 icms.docnotas.com,2026-12-13 19:50,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 identificar.lat,2026-12-18 09:45,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
-impostos.online,2026-12-19 13:12,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+impostos.online,2026-12-19 13:12,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 inf.debitos.xyz.br,2026-12-10 09:23,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 inf.docnotas.com,2026-12-13 06:32,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 inf.notasfiscais.site,2026-12-03 22:28,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
 interact.sh,2026-12-13 01:59,prueba-de-host,no-consultado,,,nombre de sonda o de iteracion de prueba
-judchile-unificado.online,2026-11-30 14:25,chile-institucional,SERVFAIL,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
+judchile-unificado.online,2026-11-30 14:25,chile-institucional,SERVFAIL,,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 judm-pdf.lat,2026-11-24 05:18,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 keissgroup.com,2026-12-21 08:23,sin-clasificar,resuelve-cloudflare,,,
 kokone.com,2026-12-09 23:02,nombre-aleatorio-lote,SERVFAIL,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas
@@ -171,7 +171,7 @@ lnk.docusigdocspdf.com,2026-12-16 15:22,senuelo-documento,resuelve-cloudflare,,,
 m.docnotas.com,2026-12-10 11:20,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 m.emissaofiscal.net,2026-12-06 18:10,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
 m.nfefiscalnotas.com,2026-11-30 14:26,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
-m.notasfiscais.site,2026-12-08 09:02,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+m.notasfiscais.site,2026-12-08 09:02,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 mercadocoletas.moduloatualizado.online,2026-11-30 14:25,brasil-marketplace,NXDOMAIN,,,Mercado Livre como subdominio
 mercadolivre.acesscont.biz.ua,2026-12-05 01:47,brasil-marketplace,resuelve-cloudflare,,,Mercado Livre como subdominio
 mercadolivre.acesscont.xyz,2026-12-15 03:28,brasil-marketplace,resuelve-cloudflare,,,Mercado Livre como subdominio
@@ -190,13 +190,13 @@ modulocoletas.online,2026-12-20 11:16,brasil-suporte,resuelve-cloudflare,,,famil
 nano.pdfdocumentacion.lat,2026-12-14 12:50,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 nf-e-autorizada.faturamentorealizado.lat,2026-12-13 13:23,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nf.debitos.xyz.br,2026-11-30 14:26,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-nf.nfefiscalnotas.com,2026-11-24 22:03,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+nf.nfefiscalnotas.com,2026-11-24 22:03,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 nf.notas-eletronicas.net,2026-11-24 05:18,brasil-fiscal,resuelve-ip-propia,179.188.55.3,,"familia nota fiscal, cobranca, boleto (portugues)"
 nf.notasfiscais.site,2026-11-26 13:02,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nf.tributos.store,2026-12-18 10:05,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nfe.debitos.xyz.br,2026-12-08 17:01,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-nfe.fiscais.online,2026-12-03 12:55,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
-nfe.impostos.online,2026-12-05 12:00,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+nfe.fiscais.online,2026-12-03 12:55,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
+nfe.impostos.online,2026-12-05 12:00,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 nfe.nfiscal.net,2026-11-24 05:18,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nfe.notas-eletronicas.net,2026-11-30 14:26,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nfe.notasfiscais.site,2026-12-02 07:17,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
@@ -204,24 +204,24 @@ nfe.recebimentodoc.online,2026-11-30 14:26,brasil-suporte,NXDOMAIN,,,familia ati
 nfe.tributos.store,2026-12-03 19:47,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nfefiscalnotas.com,2026-12-07 20:59,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nff.tributos.store,2026-12-18 20:40,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-nfiscal.net,2026-11-24 10:47,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+nfiscal.net,2026-11-24 10:47,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 nfseonline.edenor.pt,2026-12-04 17:53,sin-clasificar,NXDOMAIN,,,
 ngurpula.com,2026-12-09 23:02,nombre-aleatorio-lote,NXDOMAIN,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas
 non-chrome.webm,2026-06-09 19:19,archivo,no-consultado,,,video suelto de 2026-06-09
 nota.nfiscal.net,2026-11-24 05:18,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
 nota.nifdocdisponible494.dpdns.org,2026-11-27 12:18,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 notafiscalseletronicas.com,2026-12-19 07:40,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-notas-eletronicas.net,2026-11-24 05:18,brasil-fiscal,resuelve-ip-propia,179.188.55.3,,"familia nota fiscal, cobranca, boleto (portugues)"
+notas-eletronicas.net,2026-11-24 05:18,brasil-fiscal,resuelve-ip-propia,179.188.55.3,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 notas.docnotas.com,2026-12-09 01:23,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-notas.fiscais.online,2026-12-05 13:12,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
-notas.fiscalnotas.site,2026-12-01 09:00,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+notas.fiscais.online,2026-12-05 13:12,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
+notas.fiscalnotas.site,2026-12-01 09:00,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 notas.impostos.online,2026-12-01 04:21,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
 notas.tributos.store,2026-12-02 18:31,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
-notasfiscais.site,2026-12-19 11:54,brasil-fiscal,SERVFAIL,,,"familia nota fiscal, cobranca, boleto (portugues)"
+notasfiscais.site,2026-12-19 11:54,brasil-fiscal,SERVFAIL,,vt-dns-pasivo,"familia nota fiscal, cobranca, boleto (portugues)"
 notifacceso.lat,2026-12-20 18:23,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
 oficinajudicialvirtual.lat,2026-12-10 13:00,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-oficinajudicialvirtual.online,2026-12-09 23:02,chile-institucional,NXDOMAIN,,si-urlscan,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-p1dfileonl1ne.lat,2026-12-18 16:55,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
+oficinajudicialvirtual.online,2026-12-09 23:02,chile-institucional,NXDOMAIN,,si-urlscan+vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
+p1dfileonl1ne.lat,2026-12-18 16:55,senuelo-documento,NXDOMAIN,,vt-dns-pasivo,"pdf, documento, descarga (espanol o neutro)"
 p1dfonline.lat,2026-12-21 04:12,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 pagamentoonline.lat,2026-12-01 10:28,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 pagbank.gerencialsuporte.online,2026-12-13 08:50,brasil-banco,NXDOMAIN,,,marca bancaria brasilena como subdominio
@@ -235,24 +235,24 @@ pdf.visualizar-doc.lat,2026-12-21 15:41,senuelo-documento,resuelve-cloudflare,,,
 pdf1fronl1nee.lat,2026-12-21 06:29,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 pdfarchive.lat,2026-12-10 11:18,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
 pdffactura.lat,2026-12-13 17:16,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
-pdfileshare.lat,2026-12-18 04:21,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
+pdfileshare.lat,2026-12-18 04:21,senuelo-documento,NXDOMAIN,,vt-dns-pasivo,"pdf, documento, descarga (espanol o neutro)"
 pdfonline.lat,2026-12-02 19:36,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
 pdfronline.lat,2026-12-18 23:23,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
 pdichile.lat,2026-12-17 18:22,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-pjud-cl.lat,2026-11-29 17:56,chile-institucional,resuelve-otra-ip,213.242.81.47,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
-pjud-cl.online,2026-12-04 00:15,chile-institucional,SERVFAIL,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-pjudchile-docusign.online,2026-11-24 10:47,chile-institucional,SERVFAIL,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
+pjud-cl.lat,2026-11-29 17:56,chile-institucional,resuelve-otra-ip,213.242.81.47,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
+pjud-cl.online,2026-12-04 00:15,chile-institucional,SERVFAIL,,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
+pjudchile-docusign.online,2026-11-24 10:47,chile-institucional,SERVFAIL,,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 pjudchile.lat,2026-12-11 01:18,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-pjudportal.lat,2026-12-09 23:02,chile-institucional,resuelve-otra-ip,118.207.95.61,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
-portal-unificado-sentencias.lat,2026-12-08 06:32,chile-institucional,resuelve-otra-ip,17.214.171.7,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
+pjudportal.lat,2026-12-09 23:02,chile-institucional,resuelve-otra-ip,118.207.95.61,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
+portal-unificado-sentencias.lat,2026-12-08 06:32,chile-institucional,resuelve-otra-ip,17.214.171.7,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
 portal-unificado-sentencias.online,2026-11-24 05:18,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 portal-unificado.online,2026-11-24 10:47,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 portal.debitos.xyz.br,2026-11-25 20:49,brasil-fiscal,NXDOMAIN,,,"familia nota fiscal, cobranca, boleto (portugues)"
 portalboletas.lat,2026-12-11 08:53,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
 portalmidtc.lat,2026-12-11 08:47,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 portalnotif.lat,2026-12-21 15:39,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
-portaltrabajo.lat,2026-12-18 11:24,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-portalunificado.lat,2026-11-30 17:30,chile-institucional,resuelve-otra-ip,119.171.115.162,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
+portaltrabajo.lat,2026-12-18 11:24,chile-institucional,NXDOMAIN,,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
+portalunificado.lat,2026-11-30 17:30,chile-institucional,resuelve-otra-ip,119.171.115.162,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena; IP sin relacion con la campaña conocida (posible señuelo); no usar como IOC"
 pt-pdf.lat,2026-12-13 07:22,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
 pucuveuzo.com,2026-12-09 23:02,nombre-aleatorio-lote,NXDOMAIN,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas
 r1ede2rpdf.lat,2026-12-21 10:31,senuelo-documento,resuelve-cloudflare,,,"pdf, documento, descarga (espanol o neutro)"
@@ -289,7 +289,7 @@ sgsistemas.recebimentodoc.online,2026-11-24 12:00,brasil-suporte,NXDOMAIN,,,fami
 sii-cl.online,2026-11-24 05:18,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 sii-facturaeletronica.lat,2026-12-10 16:41,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 sii-online.lat,2026-12-03 10:50,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-sii.cl-facturas.lat,2026-12-09 09:30,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
+sii.cl-facturas.lat,2026-12-09 09:30,chile-institucional,NXDOMAIN,,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 sii.cl-notificacion.lat,2026-11-24 05:18,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 siiacess.lat,2026-12-21 15:48,chile-institucional,resuelve-cloudflare,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 siifactura-pdf.lat,2026-12-03 18:14,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
@@ -298,7 +298,7 @@ starlink-desktop.lat,2026-12-21 14:55,senuelo-documento,resuelve-cloudflare,,,"p
 suzeja.com,2026-12-09 23:02,nombre-aleatorio-lote,NXDOMAIN,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas
 taguig.com.br,2026-12-09 23:02,nombre-aleatorio-lote,NXDOMAIN,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas
 todolex-cl.lat,2026-12-10 17:48,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
-trabajoportal.lat,2026-12-18 12:11,chile-institucional,NXDOMAIN,,,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
+trabajoportal.lat,2026-12-18 12:11,chile-institucional,NXDOMAIN,,vt-dns-pasivo,"nombre apunta a SII, Poder Judicial, PDI u otra institucion chilena"
 tributos.store,2026-12-13 06:33,brasil-fiscal,resuelve-cloudflare,,,"familia nota fiscal, cobranca, boleto (portugues)"
 twi-pdf.lat,2026-12-10 14:07,senuelo-documento,NXDOMAIN,,,"pdf, documento, descarga (espanol o neutro)"
 vegedrabo.com.br,2026-12-09 23:02,nombre-aleatorio-lote,NXDOMAIN,,,nombre pronunciable al azar; mismo minuto que otras 17 carpetas

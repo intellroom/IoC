@@ -12,8 +12,8 @@ Version            : v2 (2026-12-21). La v1 no pudo ver el listado; el analista 
 TLP:CLEAR
 Confianza          : /files es un OpenDIR con 333 carpetas (lo vio el analista) = ALTA ;
                      d0wnloadpdf.lat es malicioso (5 motores de VirusTotal y aviso de Cloudflare) = ALTA ;
-                     4 dominios del listado se vieron en la IP de remoto.painelst.com (DNS y urlscan) = ALTA ;
-                     que 72.167.150.114 sea el origen de d0wnloadpdf.lat = MEDIA (inferido, no hay contacto directo) ;
+                     32 dominios del listado se vieron en la IP de remoto.painelst.com (DNS pasivo de VirusTotal; 4 por DNS y urlscan) = ALTA ;
+                     que 72.167.150.114 sea el origen de d0wnloadpdf.lat = ALTA (inferido: 32 de 37 dominios vistos en la IP tienen carpeta aqui; sin contacto directo) ;
                      parecido de kit con judm-pdf.lat y pdf-unico.lat (ambos tienen carpeta aqui) = ALTA ;
                      que sea Mispadu = BAJA (un comentario de VirusTotal y la IP compartida con su panel) ;
                      contenido de cada carpeta, segunda etapa y victimas = NO VISTO
@@ -30,8 +30,8 @@ Mercado Livre) y de Ecuador (3). Dos subdominios llevan la marca Santander.
 
 Cuatro dominios del listado se vieron en 72.167.150.114, la IP de remoto.painelst.com (C2 ya publicado de Mispadu):
 gestordocumental.lat y documentacaofiscal.online resuelven directo a ella hoy, y urlscan vio adobepdfronline.lat (17 y
-18-dic) y oficinajudicialvirtual.online (24-nov) servidos desde ella. Eso hace probable que esa IP sea el origen oculto
-tras Cloudflare. La atribucion a Mispadu sigue sin comprobarse: no se ha visto la carga.
+18-dic) y oficinajudicialvirtual.online (24-nov) servidos desde ella. VirusTotal ademas vio 32 dominios del listado en esa IP (seccion DNS PASIVO).
+Eso hace muy probable que esa IP sea el origen oculto tras Cloudflare. La atribucion a Mispadu sigue sin comprobarse: no se ha visto la carga.
 
 El servidor esta activo: las 9 carpetas tocadas entre las 15:15 y las 15:50 del 21-dic (hora del servidor) resuelven
 todas por Cloudflare; la ultima, vizualizacion-doc.lat, es de las 15:50. Al mismo tiempo el operador rota: judm-pdf.lat y
@@ -177,6 +177,33 @@ Del servidor del VBS (v1, VirusTotal): Documentos.pdf-M1115P.zip (1,58 KB, SHA-2
 
 
 --------------------------------------------------------------------------------
+DNS PASIVO Y ARCHIVOS EN LA IP (VirusTotal, leido el 2026-12-21 entre 19:35 y 19:38 UTC)
+--------------------------------------------------------------------------------
+Pestana Relations de 72.167.150.114 en VirusTotal (4 de 92 motores la marcan; GoDaddy, AS398101). Evidencia: 12_ y 13_, y los dos .tsv.
+
+- DNS pasivo: 44 resoluciones. 6 son de 2025 (otro inquilino: terranovabilling.com y nombres plesk.page); 1 es el nombre por defecto de
+  Plesk (beejnvigilant-bose.72-167-150-114.plesk.page, 2026-12-17); 37 son dominios vistos desde el 2026-11-17. El servidor corre Plesk y antes
+  alojaba un sitio normal: la IP se reutilizo para la campana a partir del 17-nov.
+- 32 de esos 37 dominios tienen carpeta en el listado de /files (columna misma_ip_que_el_panel del CSV). Los 5 que no: remoto.painelst.com
+  (el panel, con su propio sitio), nfe.nfefiscalnotas.com, e-notafiscal.com, cl-documento.lat y cl-facturas.lat. Eso refuerza que /files lista
+  los sitios de este servidor y que d0wnloadpdf.lat, que Cloudflare oculta, se atiende desde la misma maquina: confianza ALTA, inferida.
+- Despues de usarse, varios dominios se reapuntan a IP ajenas: pjud-cl.lat a 213.242.81.47, portalunificado.lat a 119.171.115.162,
+  cl-documento.lat a 31.254.248.235 y cl-facturas.lat a 118.190.249.137. Son los registros A raros de la clasificacion (hipotesis: dominios ya usados).
+- 8 archivos que VirusTotal liga a la IP: 3 VBS llamados update2-<6 alfanumericos>.vbs (10 a 13 de 61 motores; 2026-11-12 y 2026-11-16),
+  2 DLL de 1,75 y 1,77 MB (51 de 71 y 46 de 65; dhlib.dll; ofuscadas; evaden depuradores) y 3 EXE (32 de 48, 38 de 62 y 48 de 69; uno es test2.bin
+  y otro, de 4,33 MB, consulta WMI y el nombre de la CPU). Las 2 DLL llevan la etiqueta fluxbanker/genie y un motor las clasifica como Delphi
+  (Delf). Es compatible con un banker en Delphi como Mispadu, pero NO esta confirmado: no se ha analizado ninguna muestra.
+- Los VBS update2-XXXXXX.vbs usan el mismo esquema de sufijo de 6 caracteres que Documentos.pdf-XXXXXX.vbs: parece otra rama del mismo
+  generador (inferencia por el nombre; no se vio su contenido).
+- Certificado de remoto.painelst.com visto por primera vez el 2026-11-17 (huella SHA-1 4a2f7922efbce54b42c1d163f8060566772adc0b).
+- urlscan publico: un escaneo de https://pdf-unico.lat/gerar/gerar.php el 2026-11-25 18:11 UTC (Cloudflare 403). El endpoint /gerar/gerar.php
+  del boton ya estaba en el kit anterior: es un vinculo de codigo, no solo de patron, entre d0wnloadpdf.lat y pdf-unico.lat.
+- Transparencia de certificados (certspotter, 2026-12-21 19:35 UTC): cada dominio saca un comodin y la raiz con Google Trust Services y luego
+  Let's Encrypt, con 1 a 2,5 minutos de diferencia (gestordocumental.lat 2026-12-11 16:15; documentacaofiscal.online 12-12 06:44;
+  suportechatpj.online 12-16 17:10; siiacess.lat 12-16 17:31; serviciosonlinefactura-sii.lat 12-18 18:22). En 4 dominios el certificado es
+  43 a 58 minutos anterior al registro RDAP; la causa no se conoce y no se usa como prueba.
+
+--------------------------------------------------------------------------------
 INDICADORES
 --------------------------------------------------------------------------------
 [BLOQUEAR]
@@ -213,7 +240,7 @@ INDICADORES
   Servidores DNS de Cloudflare; 150.171.0.0/16 y la telemetria de Microsoft del sandbox de VirusTotal.
   Las 5 IP raras de arriba (213.242.81.47, 118.207.95.61, 17.214.171.7, 119.171.115.162, 224.59.1.218).
   Nombres de sondas: interact.sh, oast.pro, oast.online, evil.com, 169.254.169.254, 100.100.100.200 y las carpetas .test.
-  koliza.com (registrado en 2017), edenor.pt, notas-eletronicas.net, keissgroup.com, cheqie.com: pueden ser legitimos o
+  koliza.com (registrado en 2017), edenor.pt, keissgroup.com, cheqie.com: pueden ser legitimos o
   comprometidos; aparecer como carpeta no prueba nada. Revisar antes de actuar.
   Tokens de /d/, sufijos Z0DU3X y M1115P y los nombres de carpeta tipo 3NP9e...: cambian por descarga o por sonda.
 
@@ -239,7 +266,8 @@ MITRE ATT&CK (solo lo observado o marcado como inferido)
 ACCIONES
 --------------------------------------------------------------------------------
 - Bloquear en proxy, DNS y firewall: d0wnloadpdf.lat, gestordocumental.lat, documentacaofiscal.online y 72.167.150.114;
-  los dos hashes en EDR. remoto.painelst.com ya se bloquea por el otro caso.
+  los dos hashes del ZIP y del VBS y los 5 de PE (DLL y EXE) que VirusTotal liga a la IP, en EDR. remoto.painelst.com ya se bloquea por el otro caso.
+- Cazar en historial de DNS y proxy los 32 dominios vistos en la IP (iocs.txt, seccion DETECTAR) y los 3 VBS update2-<6 caracteres>.vbs.
 - Cazar en historial de DNS y proxy (hoy no resuelven): adobepdfronline.lat, oficinajudicialvirtual.online, judm-pdf.lat
   y pdf-unico.lat, y la ruta /d/<token>?r= o los nombres Documentos.pdf-<6 caracteres>.zip y .vbs con cualquier dominio.
 - Vigilar, sin bloquear: siiacess.lat, serviciosonlinefactura-sii.lat y los subdominios santander. de suportechatpj.online.
@@ -262,6 +290,9 @@ LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
   carpeta ni se descargo nada. Tampoco se sabe si la respuesta cambia segun el navegador, el sistema o el pais (el POST se hizo desde un Mac).
   La segunda etapa del VBS y la familia final.
 - Que 72.167.150.114 sea el origen de d0wnloadpdf.lat: sin contacto directo; las pruebas son indirectas.
+- Que los 8 archivos ligados a la IP sean la carga de esta campana: VirusTotal solo dice que hablan con la IP; no se descargaron ni se analizaron.
+- El indice de la carpeta WebDAV: el panel integrado bloqueo desde el cliente toda peticion a /files/ de este sitio (ERR_BLOCKED_BY_CLIENT) y no se
+  rodeo; hace falta abrirlo desde otro navegador.
 - Si es Mispadu: no se ha visto la carga; solo un comentario de VirusTotal y la IP compartida con su panel.
 - Cuantos de los 259 nombres son senuelos reales: la clasificacion es por nombre y DNS, no por contenido.
 - La zona horaria del servidor y la fecha de creacion de cada carpeta.

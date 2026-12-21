@@ -1,5 +1,5 @@
 ================================================================================
-  IOCs / ACCIONES -- OpenDIR en d0wnloadpdf.lat: servidor de senuelos ZIP y VBS estilo Mispadu (v2)
+  IOCs / ACCIONES -- OpenDIR en d0wnloadpdf.lat: servidor de senuelos ZIP y VBS estilo Mispadu (v2.4)
 ================================================================================
 Defanged: d0wnloadpdf[.]lat = d0wnloadpdf.lat ; hxxps = https
 
@@ -14,10 +14,57 @@ f63baad10ab20cc4ae38c6f63b76b7e4b7f4df8299e04e916b010a9151011683   # ZIP Documen
 65afd418d25c029ef48f6a00642de40b089d8ef96e8239ce1a8ac541ee01aca7   # VBS Documentos.pdf-Z0DU3X.vbs (23/61), Valyria / Druvzi
 
 [BLOQUEAR -- origen probable y mismo servidor]
-72[.]167[.]150[.]114       # IP de remoto.painelst.com y de 4 dominios del listado (2 por DNS hoy, 2 por urlscan); Apache 2.4.58 en el puerto 80;
-                           # GoDaddy AS398101. Origen oculto de d0wnloadpdf.lat: INFERIDO, sin contacto directo. urlscan solo ve en ella dominios de la campana.
+72[.]167[.]150[.]114       # IP de remoto.painelst.com y de 32 dominios del listado (DNS pasivo de VirusTotal; 2 por DNS hoy y 2 por urlscan); Apache 2.4.58 en el puerto 80;
+                           # GoDaddy AS398101. Origen oculto de d0wnloadpdf.lat: INFERIDO (confianza alta), sin contacto directo. Antes de el 17-11 alojaba otro sitio (terranovabilling.com, Plesk); la campana la reuso desde el 17-11.
 gestordocumental[.]lat     # DNS directo a 72.167.150.114 hoy; registrado 2026-12-11 (NameSilo); carpeta del listado
 documentacaofiscal[.]online  # DNS directo a 72.167.150.114 hoy; registrado 2026-12-12 (Nicnames); carpeta del listado
+
+[BLOQUEAR -- hash de archivos que VirusTotal liga a la IP 72.167.150.114 (no analizados por nosotros; 32 a 51 motores)]
+7040370d8d09dc735d3ae9a77fe4b4c8e3f97c64efb60d4a962337fd6b16b114   # DLL dhlib.dll 1,75 MB (51/71), visto 2026-11-20; etiquetas fluxbanker, genie
+c3dc04853487b4a8f0e25a9527c250c45de5f8ba8153ec5e0c83ad834a0c81de   # DLL dhlib.dll 1,77 MB (46/65), visto 2026-12-18
+c424a715e3861bc18e0c8223f3dfd909dc4a77a82b9c5a5a135b8d49bac7e8c6   # EXE 4,33 MB (48/69), 2026-12-14; consulta WMI y el nombre de la CPU
+b14f9ce21088185aa207acd225ded4b2ee967f67aa1316a117ef1108deee2edf   # EXE test2.bin (38/62), 2026-12-13
+c2225d927b1461354418ce8067574e2c48dcd19be9d5150b68a3bcfbdd0e5c25   # EXE (32/48), 2026-12-18
+
+[DETECTAR -- hash de VBS que VirusTotal liga a la IP 72.167.150.114 (10 a 13 de 61 motores; no vistos)]
+6470d21db82dcbb695027dc3c5274ca02f1fdcc6187f5e9c2f9f7207d466e89c   # update2-A17KQ3.vbs, 2026-11-12
+7d286bf6d79a0ed70add062b971b2333ba1c3e5a25a1f155b2c64cf86ad78a9e   # update2-HBU449.vbs, 2026-11-16
+ca464da2fceb0ae3425ddef2a823c65c7248a14abdfd4ff93d01c00eff23483f   # update2-BXRFG6.vbs, 2026-11-12
+
+[DETECTAR -- dominios vistos en la IP 72.167.150.114 segun el DNS pasivo de VirusTotal (fecha de la primera vez); 28 tienen carpeta en el listado]
+p1dfileonl1ne[.]lat        # 2026-12-19
+trabajoportal[.]lat        # 2026-12-19
+portaltrabajo[.]lat        # 2026-12-19
+pdfileshare[.]lat          # 2026-12-18
+archivepdfs[.]lat          # 2026-12-11
+judchile-unificado[.]online   # 2026-12-07 (imita al Poder Judicial de Chile por el nombre)
+portal-unificado-sentencias[.]lat   # 2026-12-07
+portalunificado[.]lat      # 2026-12-02
+pjud-cl[.]lat              # 2026-12-02; hoy apunta a 213.242.81.47 (ya reapuntado)
+pjud-cl[.]online           # 2026-11-28
+pjudportal[.]lat           # 2026-11-19
+pjudchile-docusign[.]online   # 2026-11-19
+factura-ec[.]lat           # 2026-12-01 (Ecuador por el nombre)
+sii[.]cl-facturas[.]lat    # 2026-11-18 (imita al SII por el nombre)
+notasfiscais[.]site        # 2026-12-07
+m[.]notasfiscais[.]site    # 2026-12-01
+a[.]notaslog[.]online      # 2026-12-07
+fiscalnotas[.]site         # 2026-12-04
+notas[.]fiscalnotas[.]site # 2026-12-01
+nf[.]nfefiscalnotas[.]com  # 2026-12-01
+fiscais[.]online           # 2026-12-04
+notas[.]fiscais[.]online   # 2026-12-02
+nfe[.]fiscais[.]online     # 2026-12-01
+impostos[.]online          # 2026-12-03
+nfe[.]impostos[.]online    # 2026-12-01
+emissaofiscal[.]net        # 2026-11-19
+nfiscal[.]net              # 2026-11-18
+notas-eletronicas[.]net    # 2026-11-17; visto en la IP (antes de esta version se tenia como posible legitimo)
+nfe[.]nfefiscalnotas[.]com # 2026-12-04; SIN carpeta en el listado; hoy SERVFAIL
+e-notafiscal[.]com         # 2026-11-23; SIN carpeta en el listado; hoy SERVFAIL
+cl-documento[.]lat         # 2026-11-19; SIN carpeta en el listado; hoy apunta a 31.254.248.235
+cl-facturas[.]lat          # 2026-11-19; SIN carpeta en el listado; hoy apunta a 118.190.249.137
+hxxps://pdf-unico[.]lat/gerar/gerar.php   # urlscan publico del 2026-11-25 18:11 UTC: el mismo endpoint /gerar/gerar.php del boton existia en pdf-unico.lat (Cloudflare 403)
 
 [BLOQUEAR -- ya publicado en otro caso]
 remoto[.]painelst[.]com    # C2 verificado en Campaign/Phishing/PoderJudicial_Citacion_Mispadu; hoy resuelve a 72.167.150.114.
@@ -53,7 +100,7 @@ aaden.ns.cloudflare.com, tiffany.ns.cloudflare.com   # DNS de Cloudflare
 150.171.0.0/16 y dominios de telemetria de Microsoft  # ruido del sandbox de VirusTotal
 213.242.81.47, 118.207.95.61, 17.214.171.7, 119.171.115.162, 224.59.1.218   # registros A de senuelo de dominios .lat de Chile y Ecuador
 interact.sh, oast.pro, oast.online, evil.com, 169.254.169.254, 100.100.100.200 y las carpetas .test, .invalid, .tld   # sondas de host
-koliza.com (registrado en 2017), edenor.pt, notas-eletronicas.net, keissgroup.com, cheqie.com   # pueden ser legitimos o comprometidos: revisar
+koliza.com (registrado en 2017), edenor.pt, keissgroup.com, cheqie.com   # pueden ser legitimos o comprometidos: revisar
 Los tokens abfa2k2g y 360761F15794 y los sufijos Z0DU3X y M1115P   # cambian por descarga
 
 Que un nombre tenga carpeta en /files NO prueba que el dominio sea malicioso: el servidor crea una carpeta por cada Host que recibe.

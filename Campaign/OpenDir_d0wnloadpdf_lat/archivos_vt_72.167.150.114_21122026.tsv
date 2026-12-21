@@ -1,0 +1,11 @@
+# Fuente: VirusTotal, IP 72.167.150.114, pestana Relations, Communicating Files (8). Leida en el navegador el 2026-12-21 entre 19:35 y 19:38 UTC.
+# Son archivos que VirusTotal liga a la IP; no se descargo ni analizo ninguno. Deteccion = motores que lo marcan / motores que lo analizaron.
+sha256	tipo	nombre	deteccion	escaneado_utc
+6470d21db82dcbb695027dc3c5274ca02f1fdcc6187f5e9c2f9f7207d466e89c	VBA	update2-A17KQ3.vbs	10/61	2026-11-12 23:03:54
+7040370d8d09dc735d3ae9a77fe4b4c8e3f97c64efb60d4a962337fd6b16b114	Win32 DLL	dhlib.dll (la lista muestra 92F38D9E2BB08533FB77545A5FB006B7)	51/71	2026-11-20 10:51:44
+7d286bf6d79a0ed70add062b971b2333ba1c3e5a25a1f155b2c64cf86ad78a9e	VBA	update2-HBU449.vbs	13/61	2026-11-16 23:25:07
+b14f9ce21088185aa207acd225ded4b2ee967f67aa1316a117ef1108deee2edf	Win32 EXE	test2.bin	38/62	2026-12-13 01:23:36
+c2225d927b1461354418ce8067574e2c48dcd19be9d5150b68a3bcfbdd0e5c25	Win32 EXE	AA251154FA58C886DCDD6DACAE0B473E (nombre mostrado por VirusTotal)	32/48	2026-12-18 04:15:31
+c3dc04853487b4a8f0e25a9527c250c45de5f8ba8153ec5e0c83ad834a0c81de	Win32 DLL	dhlib.dll	46/65	2026-12-18 04:16:02
+c424a715e3861bc18e0c8223f3dfd909dc4a77a82b9c5a5a135b8d49bac7e8c6	Win32 EXE	18A54B1573F23CCFB996536FB3E8D1F9 (nombre mostrado por VirusTotal)	48/69	2026-12-14 04:07:56
+ca464da2fceb0ae3425ddef2a823c65c7248a14abdfd4ff93d01c00eff23483f	VBA	update2-BXRFG6.vbs	11/61	2026-11-12 23:02:29
