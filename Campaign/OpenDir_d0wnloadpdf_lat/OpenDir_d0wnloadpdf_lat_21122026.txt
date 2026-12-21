@@ -40,6 +40,21 @@ pdf-unico.lat estan suspendidos (server hold; ultimo cambio el 14-dic), y d0wnlo
 Cada carpeta sirve una pagina senuelo "Documento disponible" con un boton "Abrir documento" que pasa a "Documento
 listo" (capturas del analista). El analista informa que el boton no descargo ningun archivo en su navegador y que el enlace "Abrir de nuevo" apunta a #. Un filtro por pais o navegador es una hipotesis. No se sabe que hay dentro de cada carpeta.
 
+Que hace el boton (codigo leido el 2026-12-21 hacia las 19:20 UTC en la pagina raiz, d0wnloadpdf.lat/, que el analista abrio en el
+panel integrado; se leyo el DOM sin pulsar el boton y sin ejecutar nada; hay un script en linea de 2.973 bytes, SHA-256
+d94a36e3b209b90e4a00f09df26f9233ebe5936c1d875a8dcf21a1ba480e64f9, en pagina_senuelo_script_inline_21122026.js.txt):
+- El clic en "Abrir documento" no enlaza a un archivo: llama a iniciar(), que muestra una barra de progreso falsa
+  ("Verificando firma digital...", "Validando certificado...", "Descomprimiendo archivo...", "Documento listo.") y hace un POST
+  a /gerar/gerar.php (GERAR_URL). Espera un JSON con el campo url y navega a ella con window.location.href.
+- "Abrir de nuevo" repite esa navegacion con la ultima url. Que url devuelve el servidor no se sabe: no se hizo el POST.
+- El analista informa que el boton intento abrir LibreOffice en su equipo (sin captura). Coincide con que la url sea un
+  esquema de URL de aplicacion (por ejemplo vnd.libreoffice.command:) y no un archivo: es una hipotesis, no un dato.
+- Autoria: los nombres (gerar, iniciar, avancar, finalizar, etapas), los mensajes de error (resposta invalida, Falha ao
+  gerar) y los comentarios HTML (introducao, carregando, pronto, Abrir novamente) estan en portugues; la interfaz, en espanol.
+  Apunta a un desarrollador de habla portuguesa (consistente con Brasil), sin identificarlo.
+- La cadena "\/gerar\/gerar.php" con barras escapadas es la salida tipica de json_encode de PHP: el backend es PHP.
+- La pagina raiz sirve el mismo senuelo que las carpetas.
+
 
 --------------------------------------------------------------------------------
 POR QUE IMPORTA
@@ -200,7 +215,7 @@ MITRE ATT&CK (solo lo observado o marcado como inferido)
   T1036.007  Masquerading: Double File Extension       OBSERVADO (Documentos.pdf-XXXXXX.vbs)
   T1027      Obfuscated Files or Information           etiqueta "obfuscated" de VirusTotal
   T1497      Virtualization/Sandbox Evasion            etiquetas "detect-debug-environment" y "long-sleeps"
-  T1204.001  User Execution: Malicious Link            INFERIDO (pagina con boton "Abrir documento")
+  T1204.001  User Execution: Malicious Link            OBSERVADO el senuelo y su codigo (POST a /gerar/gerar.php y navegacion); la entrega no se vio
   T1204.002  User Execution: Malicious File            INFERIDO (nombre de archivo senuelo)
   T1105      Ingress Tool Transfer                     INFERIDO (etiqueta "downloader"; la carga no se vio)
 
@@ -216,6 +231,8 @@ ACCIONES
   Para decidir, abrirlos en un equipo aislado, ver el contenido y mirarlos en VirusTotal y urlscan.
 - Idea de deteccion (hipotesis, validar antes de desplegar): wscript.exe o cscript.exe ejecutando un .vbs recien extraido de un
   ZIP de Descargas o de un correo.
+- Cazar en proxy y logs web el POST a /gerar/gerar.php desde una pagina "Documento disponible", y los textos "Verificando firma digital..."
+  y "Preparando su documento" (hipotesis: validar antes de desplegar).
 - Cada dia pueden aparecer carpetas nuevas: volver a leer /files (en un equipo aislado) y repetir el cruce por IP en urlscan.
 
 
@@ -223,7 +240,9 @@ ACCIONES
 LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
 --------------------------------------------------------------------------------
 - Que hay dentro de cada carpeta: solo se vio la pagina senuelo de una carpeta de sonda (3NP9eCCz3L2SkS9STRMRTJZA1Rz.com).
-- Por que el boton "Abrir documento" no descargo nada en el navegador del analista (hipotesis: filtro por pais o navegador, o un paso previo). La segunda etapa del VBS y la familia final.
+- Que url devuelve /gerar/gerar.php y por que el boton intento abrir LibreOffice en lugar de descargar un archivo (hipotesis: un esquema
+  de URL de aplicacion; la respuesta puede depender del navegador, el sistema o el pais). No se hizo ningun POST. La segunda etapa del
+  VBS y la familia final.
 - Que 72.167.150.114 sea el origen de d0wnloadpdf.lat: sin contacto directo; las pruebas son indirectas.
 - Si es Mispadu: no se ha visto la carga; solo un comentario de VirusTotal y la IP compartida con su panel.
 - Cuantos de los 259 nombres son senuelos reales: la clasificacion es por nombre y DNS, no por contenido.

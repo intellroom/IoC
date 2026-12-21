@@ -35,6 +35,8 @@ Documentos.pdf-<6 alfanumericos>.vbs                  # VBS ofuscado que descarg
 Pagina "Documento disponible" con boton "Abrir documento" que pasa a "Documento listo"   # senuelo servido por carpeta de dominio
 Listado "Index of /files" con carpetas con nombre de dominio, Apache/2.4.58 (Ubuntu)     # para buscar mas servidores como este
 wscript.exe o cscript.exe ejecutando un .vbs recien extraido de un ZIP   # idea de deteccion: hipotesis
+POST a /gerar/gerar.php desde una pagina "Documento disponible" (el servidor responde un JSON con el campo url)   # codigo leido, ver pagina_senuelo_script_inline_21122026.js.txt
+Textos de la pagina: "Documento disponible", "Preparando su documento", "Verificando firma digital...", "Validando certificado...", "Descomprimiendo archivo..."   # para buscar el kit en otros dominios
 
 [VIGILAR -- NO bloquear ciegamente]
 siiacess[.]lat             # imita al SII (Chile); carpeta del 2026-12-21 15:48 (hora del servidor); resuelve por Cloudflare; contenido no visto

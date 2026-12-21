@@ -1,0 +1,76 @@
+
+        const GERAR_URL = "\/gerar\/gerar.php";
+        const FAIL_MSG  = "No se pudo preparar el documento. Int\u00e9ntelo de nuevo.";
+        const etapas = [
+            { texto: "Verificando firma digital...", pct: 25 },
+            { texto: "Validando certificado...", pct: 55 },
+            { texto: "Descomprimiendo archivo...", pct: 80 },
+            { texto: "Documento listo.", pct: 100 }
+        ];
+
+        let started = false;
+        let fetchPromise = null;
+        let lastUrl = null;
+
+        function iniciar(ev) {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            if (started) return false;
+            started = true;
+
+            document.getElementById('erroIntro').classList.add('hidden');
+            document.getElementById('stateIntro').classList.add('hidden');
+            document.getElementById('stateReady').classList.add('hidden');
+            document.getElementById('stateLoading').classList.remove('hidden');
+
+            fetchPromise = fetch(GERAR_URL, { method: 'POST', cache: 'no-store' })
+                .then(r => {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                });
+
+            const fill = document.getElementById('progressFill');
+            const status = document.getElementById('status');
+            let i = 0;
+            function avancar() {
+                if (i >= etapas.length) {
+                    finalizar();
+                    return;
+                }
+                const e = etapas[i++];
+                status.textContent = e.texto;
+                fill.style.width = e.pct + '%';
+                setTimeout(avancar, 700);
+            }
+            setTimeout(avancar, 400);
+            return false;
+        }
+
+        async function finalizar() {
+            try {
+                const d = await fetchPromise;
+                if (!d || !d.url) throw new Error('resposta inválida');
+
+                lastUrl = d.url;
+                window.location.href = d.url;
+
+                // Após o redirect, mostra o estado "pronto" com botão "Abrir novamente"
+                document.getElementById('stateLoading').classList.add('hidden');
+                document.getElementById('stateReady').classList.remove('hidden');
+            } catch (e) {
+                console.error('Falha ao gerar:', e);
+                document.getElementById('stateLoading').classList.add('hidden');
+                document.getElementById('stateIntro').classList.remove('hidden');
+                const erro = document.getElementById('erroIntro');
+                erro.textContent = FAIL_MSG;
+                erro.classList.remove('hidden');
+                started = false;
+                fetchPromise = null;
+            }
+        }
+
+        function reabrir(ev) {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            if (lastUrl) window.location.href = lastUrl;
+            return false;
+        }
+    

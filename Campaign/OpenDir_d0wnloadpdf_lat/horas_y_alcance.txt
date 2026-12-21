@@ -7,6 +7,9 @@ v2: el analista entrego el listado y las capturas 09_, 10_ y 11_ hacia las 18:56
     DNS de los 262 nombres (A, 8.8.8.8) 18:58:39 a 18:58:46 ; RDAP de 7 dominios 18:59:43 a 19:00:30 ;
     DNS de los 154 sin respuesta (estado, 8.8.4.4) 19:00:56 a 19:01:05 ; urlscan por IP 19:01:05 a 19:01:18 ;
     VirusTotal de suportechatpj.online hacia las 19:03 (0/92; ultimo analisis de hace 5 dias).
+Codigo de la pagina: 2026-12-21 hacia las 19:20 a 19:24 UTC, leido en el panel integrado (el DOM de la pagina raiz que el analista abrio y a la que paso la
+advertencia de Cloudflare). Solo se leyo; no se pulso el boton, no se ejecuto el script y no se hizo ningun POST a /gerar/gerar.php. El analista informa que el
+boton intento abrir LibreOffice en su equipo (sin captura ni hora).
 Alcance: solo DNS, RDAP, urlscan, VirusTotal por navegador y Team Cymru. Salvo la carpeta de sonda de la captura 10_ (la abrio el analista en su navegador), nadie abrio carpetas del listado;
 no se ha analizado ninguna muestra y no hubo conexion directa a 72.167.150.114.
 La clasificacion por categoria es por nombre: no prueba que cada dominio sea malicioso. Zona horaria del servidor: sin confirmar.

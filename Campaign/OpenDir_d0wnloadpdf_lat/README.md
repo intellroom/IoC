@@ -9,7 +9,7 @@ El 21-12-2026 llegó al analista de Intellroom la URL `d0wnloadpdf.lat/files` co
 
 **La pista al panel de Mispadu:** `gestordocumental.lat` y `documentacaofiscal.online` resuelven **directo a `72.167.150.114`**, la IP de `remoto.painelst.com` (C2 ya publicado en [PoderJudicial_Citacion_Mispadu](../Phishing/PoderJudicial_Citacion_Mispadu)); urlscan vio `adobepdfronline.lat` y `oficinajudicialvirtual.online` servidos desde esa misma IP. Es **probable que sea el origen oculto de d0wnloadpdf.lat** (inferido, sin contacto directo). **Que sea Mispadu sigue sin comprobarse:** no se ha visto la carga.
 
-**El servidor está activo:** las 9 carpetas tocadas entre las 15:15 y las 15:50 del 21-12 (hora del servidor) resuelven todas por Cloudflare. Cada carpeta sirve una página «Documento disponible» con un botón «Abrir documento» que pasa a «Documento listo»; el analista informa que no se descargó ningún archivo y que el enlace final apunta a `#`.
+**El servidor está activo:** las 9 carpetas tocadas entre las 15:15 y las 15:50 del 21-12 (hora del servidor) resuelven todas por Cloudflare. Cada carpeta sirve una página «Documento disponible» con un botón «Abrir documento» que pasa a «Documento listo»; el analista informa que no se descargó ningún archivo, que el enlace final apunta a `#` y que **el botón intentó abrir LibreOffice en su equipo**. El código de la página (leído sin pulsar el botón) explica el mecanismo: el clic muestra una barra de progreso falsa, hace un `POST` a `/gerar/gerar.php` y navega a la `url` que devuelva el servidor. Ese `POST` no se hizo, así que se ignora qué URL entrega. Los nombres y comentarios del código están en portugués.
 
 **Qué hacer:** bloquear `d0wnloadpdf[.]lat`, `gestordocumental[.]lat`, `documentacaofiscal[.]online`, `72[.]167[.]150[.]114` y los dos hashes; cazar en el historial de DNS y proxy los dominios que hoy no resuelven; vigilar, sin bloquear, `siiacess.lat`, `serviciosonlinefactura-sii.lat` y los subdominios `santander.` de `suportechatpj.online`. **Aparecer como carpeta no prueba que un dominio sea malicioso:** el servidor crea una carpeta por cada Host que recibe, y hay 73 sondas.
 
@@ -45,7 +45,7 @@ Mismo patrón de kit que judm-pdf.lat y pdf-unico.lat (NameSilo, Cloudflare, `/d
 ## Lo que no se pudo verificar ni se publica
 
 - **Qué hay dentro de cada carpeta:** solo se vio la página señuelo de una carpeta de sonda.
-- **Por qué el botón no descargó nada en el navegador del analista (hipótesis: filtro por país o navegador), la segunda etapa del VBS y la familia final.**
+- **Qué URL devuelve `/gerar/gerar.php` y por qué el botón abrió LibreOffice en vez de bajar un archivo (hipótesis: un esquema de URL de aplicación), la segunda etapa del VBS y la familia final.**
 - **Que `72.167.150.114` sea el origen de d0wnloadpdf.lat:** las pruebas son indirectas (DNS, urlscan, banner de Apache, carpeta homónima); Intellroom no se conectó a esa IP.
 - **Si es Mispadu, y cuántos de los 259 nombres son señuelos reales:** la clasificación es por nombre y DNS, no por contenido.
 - **La zona horaria del servidor, la fecha de creación de cada carpeta y si `santander.suportechatpj.online` imita a Santander Brasil, a Chile o a otro país.**
