@@ -9,6 +9,9 @@ Contrastado por    : Intellroom, 2026-12-21. v1 (18:16 a 18:25 UTC): fuentes pas
                      listado y capturas del analista, DNS, RDAP y urlscan.
 Version            : v2 (2026-12-21). La v1 no pudo ver el listado; el analista lo abrio en su navegador y paso a mano la
                      advertencia de Cloudflare. Las consultas automaticas de Intellroom no la rodearon.
+Estado             : 2026-12-21 21:12 UTC: d0wnloadpdf.lat NO resuelve (NXDOMAIN en 4 resolutores publicos y en el servidor autoritativo
+                     b.nic.lat). El RDAP muestra client hold y ultimo cambio a las 19:19 UTC. El servidor 72.167.150.114 sigue activo:
+                     gestordocumental.lat y documentacaofiscal.online resuelven a el. Dos capturas del analista (14_ y 15_).
 TLP:CLEAR
 Confianza          : /files es un OpenDIR con 333 carpetas (lo vio el analista) = ALTA ;
                      d0wnloadpdf.lat es malicioso (5 motores de VirusTotal y aviso de Cloudflare) = ALTA ;
@@ -95,8 +98,13 @@ LINEA DE TIEMPO (horas UTC salvo donde se indica)
 2026-12-21 07:11  Registro de d0wnloadpdf.lat. 15:15 a 15:50 (hora del servidor): 9 carpetas nuevas, todas por Cloudflare.
 2026-12-21 18:16  v1: GET a /files, 403 con advertencia de Cloudflare.
 2026-12-21 18:56  v2: el analista entrega el listado y 3 capturas (hacia las 18:56 UTC). 18:58 a 19:02: DNS, RDAP y urlscan de Intellroom.
+2026-12-21 19:19  Ultimo cambio en el registro de d0wnloadpdf.lat (RDAP). A las 18:17 el estado no traia client hold; a las 21:14 si. Que el hold se
+                  pusiera a las 19:19:08 es una inferencia por la fecha del cambio.
 2026-12-21 19:20  Se lee el codigo de la pagina raiz en el panel integrado (sin pulsar el boton).
 2026-12-21 19:26  POST a /gerar/gerar.php con autorizacion del analista: el servidor responde un enlace search-ms hacia un WebDAV (HTTPS) del propio dominio.
+                  Funciono pese al hold de las 19:19, probablemente porque el panel conservaba la resolucion en cache y Cloudflare seguia sirviendo (hipotesis).
+2026-12-21 21:12  d0wnloadpdf.lat da NXDOMAIN en 8.8.8.8, 1.1.1.1, 9.9.9.9 y 8.8.4.4 y en b.nic.lat (autoritativo). El analista abre la raiz y
+                  /files/d0wnloadpdf.lat/1782c16d711a7dc1/ en su navegador y ve DNS_PROBE_FINISHED_NXDOMAIN (14_ y 15_). 21:14: RDAP con client hold.
 Nota 1: la fecha de cada carpeta es la ultima modificacion de su contenido, no su creacion.
 Nota 2: la zona horaria del servidor no se pudo confirmar. Si fuera la de Chile (UTC-3), la ultima carpeta (15:50) se
         toco pocos minutos antes de que el analista capturara el listado: es una hipotesis, no un dato.
@@ -279,6 +287,8 @@ ACCIONES
 - En Windows: buscar explorer.exe lanzado con una consulta search-ms que contenga crumb=location:\\<host>@SSL (recurso WebDAV por HTTPS hacia
   internet), y trafico WebDAV (PROPFIND, servicio WebClient) hacia los dominios del caso. Valorar impedir que los navegadores abran search-ms
   o bloquear WebDAV saliente (hipotesis: validar el impacto antes de desplegar).
+- d0wnloadpdf.lat esta en client hold desde el 2026-12-21 19:19 UTC y no resuelve: el bloqueo sigue valiendo por si el titular lo recupera. El origen
+  72.167.150.114 sigue activo y los demas dominios del kit siguen sirviendo, asi que no se baja la guardia.
 - Cada dia pueden aparecer carpetas nuevas: volver a leer /files (en un equipo aislado) y repetir el cruce por IP en urlscan.
 
 
@@ -287,7 +297,8 @@ LO QUE NO SE PUDO VERIFICAR NI SE PUBLICA
 --------------------------------------------------------------------------------
 - Que hay dentro de cada carpeta: solo se vio la pagina senuelo de una carpeta de sonda (3NP9eCCz3L2SkS9STRMRTJZA1Rz.com).
 - Que hay dentro de la carpeta WebDAV /files/d0wnloadpdf.lat/<16 hex>: el nombre y el contenido del ZIP. No se abrio la url, no se listo la
-  carpeta ni se descargo nada. Tampoco se sabe si la respuesta cambia segun el navegador, el sistema o el pais (el POST se hizo desde un Mac).
+  carpeta ni se descargo nada. Ya no se puede ver: el dominio cayo (client hold) antes de que el analista abriera el indice, y el panel
+  integrado ya habia bloqueado /files/ desde el cliente. Tampoco se sabe si la respuesta cambia segun el navegador, el sistema o el pais (el POST se hizo desde un Mac).
   La segunda etapa del VBS y la familia final.
 - Que 72.167.150.114 sea el origen de d0wnloadpdf.lat: sin contacto directo; las pruebas son indirectas.
 - Que los 8 archivos ligados a la IP sean la carga de esta campana: VirusTotal solo dice que hablan con la IP; no se descargaron ni se analizaron.

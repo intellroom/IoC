@@ -1,5 +1,5 @@
 ================================================================================
-  IOCs / ACCIONES -- OpenDIR en d0wnloadpdf.lat: servidor de senuelos ZIP y VBS estilo Mispadu (v2.4)
+  IOCs / ACCIONES -- OpenDIR en d0wnloadpdf.lat: servidor de senuelos ZIP y VBS estilo Mispadu (v2.5)
 ================================================================================
 Defanged: d0wnloadpdf[.]lat = d0wnloadpdf.lat ; hxxps = https
 
@@ -8,6 +8,7 @@ INDICADORES PARA BLOQUEO RAPIDO
 [BLOQUEAR]
 d0wnloadpdf[.]lat          # dominio registrado el 2026-12-21 07:11 UTC (NameSilo, Cloudflare); 5/92 en VirusTotal (Google Safe Browsing
                            # "Phishing") y advertencia "Suspected Phishing" de Cloudflare. Su /files es un OpenDIR de 333 carpetas.
+                           # Desde el 2026-12-21 19:19 UTC esta en client hold y da NXDOMAIN (verificado 21:12 UTC); se mantiene el bloqueo por si lo recuperan.
 
 [BLOQUEAR -- hash]
 f63baad10ab20cc4ae38c6f63b76b7e4b7f4df8299e04e916b010a9151011683   # ZIP Documentos.pdf-M1115P.zip (22/64)

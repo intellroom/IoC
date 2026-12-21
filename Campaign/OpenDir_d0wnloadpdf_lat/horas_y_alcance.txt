@@ -16,6 +16,9 @@ El POST pudo hacer que el servidor creara la carpeta de la ruta devuelta (infere
 Pasada 3: urlscan (busquedas filename:gerar.php, titulo y dominios) hacia las 19:30 UTC ; certspotter 19:35:03 UTC ; VirusTotal, pestana Relations de 72.167.150.114,
 entre 19:35 y 19:38 UTC (DNS pasivo de 44 filas, 8 archivos, whois y certificados; fichas de 3 archivos) ; DNS (8.8.8.8) de 5 nombres a las 19:38:52 UTC.
 Intento de listar la carpeta WebDAV desde el panel: bloqueado en el cliente (ERR_BLOCKED_BY_CLIENT), sin rodeo.
+Pasada 4: DNS de d0wnloadpdf.lat en 8.8.8.8, 1.1.1.1, 9.9.9.9 y 8.8.4.4 y consulta directa a b.nic.lat, 21:12:44 UTC ; RDAP del registro (CentralNic) 21:14 UTC ;
+DNS de 8 dominios del kit hasta las 21:14:25 UTC. El analista entrego dos capturas de su navegador con NXDOMAIN (raiz e indice WebDAV) hacia las 21:1x UTC; la hora exacta no se conoce.
+Sin contacto con el sitio ni con 72.167.150.114.
 Alcance: DNS, RDAP, urlscan, VirusTotal por navegador, certspotter, Team Cymru y el POST descrito arriba. Salvo la carpeta de sonda de la captura 10_ (la abrio el analista en su navegador), nadie abrio carpetas del listado;
 no se ha analizado ninguna muestra y no hubo conexion directa a 72.167.150.114.
 La clasificacion por categoria es por nombre: no prueba que cada dominio sea malicioso. Zona horaria del servidor: sin confirmar.

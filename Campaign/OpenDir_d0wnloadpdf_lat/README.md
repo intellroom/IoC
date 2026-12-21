@@ -1,7 +1,9 @@
 # OpenDIR en d0wnloadpdf.lat: servidor de señuelos ZIP y VBS al estilo Mispadu, con 333 carpetas
 
 **Dominio:** `d0wnloadpdf[.]lat` · **Registrado:** 21-12-2026 07:11 UTC en NameSilo, DNS de Cloudflare · **Ruta:** `/files` · **TLP:CLEAR**
-**Fecha del hallazgo:** 21-12-2026 · **Contrastado:** 21-12-2026, 18:16 a 19:02 UTC · **v2** (la v1 no pudo ver el listado)
+**Fecha del hallazgo:** 21-12-2026 · **Contrastado:** 21-12-2026, 18:16 a 21:14 UTC · **v2** (la v1 no pudo ver el listado)
+
+**Estado (21-12-2026, 21:14 UTC):** `d0wnloadpdf[.]lat` **cayó**: el registro lo puso en *client hold* (RDAP: último cambio a las 19:19 UTC) y hoy da NXDOMAIN en los resolutores públicos y en el servidor autoritativo de `.lat`. El servidor `72.167.150.114` sigue activo, y `gestordocumental[.]lat` y `documentacaofiscal[.]online` resuelven a él.
 
 El 21-12-2026 llegó al analista de Intellroom la URL `d0wnloadpdf.lat/files` como un **OpenDIR** (directorio HTTP expuesto). Cloudflare la tapa con la advertencia «Suspected Phishing» y un desafío anti-bot, que las consultas automáticas de Intellroom no rodearon; **el analista abrió el listado en su navegador y pasó la advertencia a mano, por su cuenta.** Lo que muestra cambia el caso: no es un dominio suelto, es **el servidor que atiende a decenas de dominios de señuelo.**
 
@@ -33,6 +35,10 @@ El 21-12-2026 llegó al analista de Intellroom la URL `d0wnloadpdf.lat/files` co
 
 | | |
 |---|---|
+| ![Navegador del analista: d0wnloadpdf.lat no resuelve](14_dominio_nxdomain_navegador_analista_21122026.png) | ![Navegador del analista: el índice WebDAV tampoco](15_indice_webdav_nxdomain_navegador_analista_21122026.png) |
+
+| | |
+|---|---|
 | ![VirusTotal, DNS pasivo de la IP 72.167.150.114](12_vt_ip_dns_pasivo_21122026.jpg) | ![VirusTotal, archivos y certificados de la IP](13_vt_ip_archivos_y_certificados_21122026.jpg) |
 
 ## Documentos
@@ -40,6 +46,7 @@ El 21-12-2026 llegó al analista de Intellroom la URL `d0wnloadpdf.lat/files` co
 - **[`OpenDir_d0wnloadpdf_lat_21122026.txt`](OpenDir_d0wnloadpdf_lat_21122026.txt)**: ficha completa con resumen, línea de tiempo, lo observado, clasificación del listado, qué **no** es un IOC, MITRE ATT&CK marcado como observado o inferido, acciones y todo lo que no se pudo verificar.
 - **[`iocs.txt`](iocs.txt)**: solo indicadores, con acción por línea (`[BLOQUEAR]` / `[DETECTAR]` / `[VIGILAR]` / `[NO ES UN IOC]`), defanged.
 - **[`dns_pasivo_vt_72.167.150.114_21122026.tsv`](dns_pasivo_vt_72.167.150.114_21122026.tsv)** y **[`archivos_vt_72.167.150.114_21122026.tsv`](archivos_vt_72.167.150.114_21122026.tsv)**: las 44 resoluciones y los 8 archivos que VirusTotal liga a la IP, leídos el 21-12 entre las 19:35 y las 19:38 UTC (no se descargó ni analizó ningún archivo).
+- **[`dns_caida_d0wnloadpdf_21122026.txt`](dns_caida_d0wnloadpdf_21122026.txt)** y **[`rdap_d0wnloadpdf_lat_estado_21122026_2114.txt`](rdap_d0wnloadpdf_lat_estado_21122026_2114.txt)**: la caída del dominio (DNS en cuatro resolutores y en el servidor autoritativo, y el RDAP con *client hold*), 21:12 a 21:14 UTC.
 - **[`dominios_en_listado_21122026.csv`](dominios_en_listado_21122026.csv)**: los 334 nombres del listado con fecha del servidor, categoría **por nombre**, estado DNS del 21-12 y si comparten IP con el panel. No es una lista de bloqueo.
 - **Evidencia cruda** con hora UTC: `listado_files_pegado_por_analista_21122026.txt` (texto pegado por el analista), `rdap_*`, `urlscan_*`, `certspotter_*`, `internetdb_*`, las cabeceras y la advertencia de Cloudflare (esta última **redactada**: se tapó la IP del analista y el token de la solicitud; ver `cloudflare_files_advertencia_NOTA.txt`) y `horas_y_alcance.txt`. El RDAP va recortado, sin contactos. Sumas en **[`evidencia.sha256`](evidencia.sha256)**.
 
@@ -50,7 +57,7 @@ Mismo patrón de kit que judm-pdf.lat y pdf-unico.lat (NameSilo, Cloudflare, `/d
 ## Lo que no se pudo verificar ni se publica
 
 - **Qué hay dentro de cada carpeta:** solo se vio la página señuelo de una carpeta de sonda.
-- **Qué hay dentro de la carpeta WebDAV `/files/d0wnloadpdf.lat/<16 hex>` (nombre y contenido del ZIP), la segunda etapa del VBS y la familia final.** No se abrió el enlace ni se listó la carpeta.
+- **Qué hay dentro de la carpeta WebDAV `/files/d0wnloadpdf.lat/<16 hex>` (nombre y contenido del ZIP), la segunda etapa del VBS y la familia final.** No se abrió el enlace ni se listó la carpeta, y ya no se puede: el dominio cayó antes de que el analista abriera el índice.
 - **Que `72.167.150.114` sea el origen de d0wnloadpdf.lat:** las pruebas son indirectas (DNS, DNS pasivo de VirusTotal, urlscan, banner de Apache, carpeta homónima); Intellroom no se conectó a esa IP.
 - **Si es Mispadu, y cuántos de los 259 nombres son señuelos reales:** la clasificación es por nombre y DNS, no por contenido.
 - **La zona horaria del servidor, la fecha de creación de cada carpeta y si `santander.suportechatpj.online` imita a Santander Brasil, a Chile o a otro país.**
@@ -58,4 +65,4 @@ Mismo patrón de kit que judm-pdf.lat y pdf-unico.lat (NameSilo, Cloudflare, `/d
 - Las 3 capturas y el listado son del analista; el hash es del archivo local.
 
 ---
-*Intellroom Threat Intelligence: v2.4 del 21-12-2026. Ninguna muestra analizada; sin conexión directa a la IP del panel. El único contacto activo fue un `POST` a `/gerar/gerar.php`, hecho desde el navegador del analista con su autorización. Las ideas de detección son hipótesis: validar antes de desplegar.*
+*Intellroom Threat Intelligence: v2.5 del 21-12-2026. Ninguna muestra analizada; sin conexión directa a la IP del panel. El único contacto activo fue un `POST` a `/gerar/gerar.php`, hecho desde el navegador del analista con su autorización. Las ideas de detección son hipótesis: validar antes de desplegar.*

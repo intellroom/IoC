@@ -1,0 +1,28 @@
+Evidencia de la caida de d0wnloadpdf.lat. Consultas hechas por Intellroom el 2026-12-21 entre 21:12:44 y 21:14:25 UTC.
+(resolutores publicos y servidor autoritativo del registro .lat; sin contacto con el sitio)
+
+== A de d0wnloadpdf.lat
+A    @8.8.8.8: status: NXDOMAIN, QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1 
+A    @1.1.1.1: status: NXDOMAIN, QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1 
+A    @9.9.9.9: status: NXDOMAIN, QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1 
+A    @8.8.4.4: status: NXDOMAIN, QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1 
+
+== NS
+NS   @8.8.8.8: status: NXDOMAIN 
+NS   @1.1.1.1: status: NXDOMAIN 
+
+== servidor autoritativo b.nic.lat (CentralNic): flag aa = respuesta autoritativa
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, 
+;; flags: qr aa rd; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+Traza desde la raiz: b.nic.lat devuelve pruebas NSEC3 de que d0wnloadpdf.lat no tiene delegacion en la zona .lat (SOA de la zona: serie 167594279).
+
+== Otros dominios del kit, mismas horas (8.8.8.8)
+gestordocumental.lat | status: NOERROR | 72.167.150.114 
+documentacaofiscal.online | status: NOERROR | 72.167.150.114 
+judm-pdf.lat | status: NXDOMAIN | 
+pdf-unico.lat | status: NXDOMAIN | 
+siiacess.lat | status: NOERROR | 104.21.14.134 172.67.159.46 
+serviciosonlinefactura-sii.lat | status: NOERROR | 172.67.205.194 104.21.74.188 
+suportechatpj.online | status: NOERROR | 172.67.139.158 104.21.46.143 
+remoto.painelst.com | status: NOERROR | 72.167.150.114 

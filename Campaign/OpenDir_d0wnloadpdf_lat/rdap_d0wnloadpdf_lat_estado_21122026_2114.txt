@@ -1,0 +1,7 @@
+RDAP de d0wnloadpdf.lat (registro .lat, CentralNic), consultado 2026-12-21 21:14 UTC. Recortado: sin contactos.
+Estado          : server transfer prohibited, client hold, client transfer prohibited, add period
+Evento          : registration 2026-12-21T07:11:20.0Z
+Evento          : expiration 2027-12-21T23:59:59.0Z
+Evento          : last update of RDAP database 2026-12-21T21:13:59.0Z
+Evento          : last changed 2026-12-21T19:19:08.0Z
+Servidores DNS  : aaden.ns.cloudflare.com, tiffany.ns.cloudflare.com
